@@ -4,145 +4,288 @@
     "photography": "assets/eduardo/photographs/Perfil.jfif",
     "objectives": "Desarrollarme como Ingeniero Cloud (Cloud Engineer) o Ingeniero de Seguridad en la Nube (Cloud Security Engineer).",
     "skills": [],
-    "technologies": []
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+      "Git",
+      "GitHub",
+      "Redes"
+    ]
   },
   "tasks": [
     {
       "id": "paginas-web-13-agosto-2026",
-      "title": "PAGINAS WEB 13 agosto 2026.docx",
-      "description": "Resolución de IP de dominios mediante nslookup en PowerShell, 5 ejemplos de sistemas web, 10 navegadores poco conocidos (con capturas y URLs) y 7 tipos de páginas web con 5 dominios cada uno.",
+      "title": "PAGINAS WEB — 13 de agosto de 2026",
+      "description": "Investigación sobre páginas web realizada con capturas y dominios, que incluye consultas de IP mediante nslookup, sistemas web, navegadores poco conocidos y tipos de páginas.",
       "subject": "Programación Web I",
       "date": "2026-08-13",
-      "type": "individual"
+      "type": "individual",
+      "category": "Redes y servicios",
+      "technologies": ["Redes"]
     },
     {
       "id": "lenguajes-backend-18-agosto-2026",
-      "title": "Lenguajes de Programación en el Backend (18 agosto).docx",
-      "description": "Análisis de 10 lenguajes de backend (Ruby, JavaScript, C++, C#, Perl, Scala, Kotlin, Java, PHP y Python) con características, ventajas, desventajas y ejemplos de código.",
+      "title": "Lenguajes de Programación en el Backend — 18 de agosto de 2026",
+      "description": "Análisis comparativo de diez lenguajes de programación para el backend, con sus características, ventajas, desventajas y ejemplos de código.",
       "subject": "Programación Web I",
       "date": "2026-08-18",
       "type": "individual",
-      "activityType": "investigacion"
+      "activityType": "investigacion",
+      "category": "Desarrollo web"
     },
     {
       "id": "tipos-servidores-20-agosto-2026",
-      "title": "INFORME DE SISTEMAS_GRUPO2 (20agosto).docx",
-      "description": "Informe de U1 - TIPOS DE SERVIDORES centrado en FTP/FTPS/SFTP (vsftpd, FileZilla, ProFTPD, IIS), comandos en Ubuntu, aplicaciones, seguridad y ventajas/desventajas.",
+      "title": "Informe de Sistemas — Tipos de servidores — 20 de agosto de 2026",
+      "description": "Informe grupal sobre tipos de servidores, con énfasis en FTP/FTPS/SFTP, sus aplicaciones, comandos, seguridad y las ventajas y desventajas comparadas.",
       "subject": "Programación Web I",
       "date": "2026-08-20",
-      "type": "grupal"
+      "type": "grupal",
+      "category": "Redes y servicios",
+      "technologies": ["Redes"]
     },
     {
       "id": "cuestionarios-27-agosto-2026",
-      "title": "Resolución de cuestionarios27 agosto.pdf",
-      "description": "Cuestionario resuelto sobre DHCP, VPN, Servidor Proxy, Servidor Web, FTP, Clúster HPC, Servidor de Correo Electrónico, Groupware y Servidor de Base de Datos.",
+      "title": "Resolución de cuestionarios27 agosto",
+      "description": "Resolución de cuestionarios de la Universidad Privada del Valle, con preguntas y respuestas sobre temas de red, seguridad y servicios de acceso.",
       "subject": "Programación Web I",
       "date": "2026-08-27",
-      "type": "individual"
+      "type": "individual",
+      "category": "Redes y servicios",
+      "technologies": ["Redes"]
     },
     {
       "id": "pagina-2-31-agosto-2026",
-      "title": "pagina2 ___31 agosto.html",
-      "description": "Práctica/archivo HTML correspondiente al 31 de agosto.",
+      "title": "Página 2 en HTML — 31 de agosto de 2026",
+      "description": "Práctica de desarrollo en HTML presentada como página individual correspondiente al 31 de agosto.",
       "subject": "Programación Web I",
       "date": "2026-08-31",
       "type": "individual",
-      "activityType": "practica"
+      "activityType": "practica",
+      "category": "Desarrollo web",
+      "technologies": ["HTML5"]
     },
     {
       "id": "tarea-1-11-septiembre-2026",
-      "title": "TAREA 1_11 septiembre.html",
-      "description": "Tarea 1 en HTML correspondiente al 11 de septiembre.",
+      "title": "Tarea 1 de HTML — 11 de septiembre de 2026",
+      "description": "Primera práctica individual de HTML desarrollada el 11 de septiembre.",
       "subject": "Programación Web I",
       "date": "2026-09-11",
       "type": "individual",
-      "activityType": "practica"
+      "activityType": "practica",
+      "category": "Desarrollo web",
+      "technologies": ["HTML5"]
     },
     {
       "id": "auditoria-html-ipfs-14-septiembre-2026",
-      "title": "Auditoria HTML IPFS Eduardo Yabeta Zamorano_14septiembre.pdf",
-      "description": "Inspección técnica de etiquetas HTML en la página principal de https://ipfs.tech/ (estructura semántica, encabezados, listas, enlaces, formularios y conclusiones).",
+      "title": "Auditoría HTML de IPFS — 14 de septiembre de 2026",
+      "description": "Inspección de la estructura HTML de IPFS para revisar etiquetas semánticas, encabezados, listas, enlaces y formularios.",
       "subject": "Programación Web I",
       "date": "2026-09-14",
       "type": "individual",
-      "activityType": "investigacion"
+      "activityType": "investigacion",
+      "category": "Desarrollo web",
+      "technologies": ["HTML5"]
     },
     {
       "id": "css-14-septiembre-2026",
-      "title": "css_14 septiembre css y style U2.html",
-      "description": "Práctica de CSS y estilos de la Unidad 2 (U2) en HTML correspondiente al 14 de septiembre.",
+      "title": "Práctica de CSS y estilos U2 — 14 de septiembre de 2026",
+      "description": "Práctica de HTML y CSS que aplica estilos a una página mediante hojas de estilo y diseño de elementos.",
       "subject": "Programación Web I",
       "date": "2026-09-14",
       "type": "individual",
-      "activityType": "practica"
-    },
-    {
-      "id": "tarea-5-noviembre-2026",
-      "title": "Tarea 5 nov.zip",
-      "description": "Paquete comprimido (.zip) de la Tarea 5 de noviembre.",
-      "subject": "Programación Web I",
-      "date": "2026-11-05",
-      "type": "individual"
-    },
-    {
-      "id": "control-versiones-16-noviembre-2026",
-      "title": "sistemas de conrol de veriones 16nov .zip",
-      "description": "Paquete comprimido (.zip) sobre sistemas de control de versiones correspondiente al 16 de noviembre.",
-      "subject": "Programación Web I",
-      "date": "2026-11-16",
-      "type": "individual",
-      "activityType": "investigacion"
-    },
-    {
-      "id": "github-colaborativo-23-noviembre-2026",
-      "title": "Github trabajo colaborativo 23nov.txt",
-      "description": "Enlace de trabajo colaborativo en GitHub (https://github.com/davidrj123/Buen-dia-pagina-web?classId=23a3dbc3-dd74-4f85-b46c-646e8f85a103&assignmentId=ac758175-9916-44a3-8224-bc025cf195a0&submissionId=12211100-3f01-9246-f601-07d9b97b0a58).",
-      "subject": "Programación Web I",
-      "date": "2026-11-23",
-      "type": "grupal"
-    },
-    {
-      "id": "alternativas-git-github-27-noviembre-2026",
-      "title": "Investigacion_Alternativas_Git_GitHub_Eduardo_Yabeta_27nov.docx",
-      "description": "Investigación sobre alternativas a Git (Mercurial, Bazaar, Fossil, Subversion, Perforce P4, TFVC) y plataformas de alojamiento en la nube y autoalojadas (GitLab.com, Bitbucket Cloud, Codeberg, Gitea, Forgejo, GitLab CE) con cuadros comparativos, capturas y conclusiones.",
-      "subject": "Programación Web I",
-      "date": "2026-11-27",
-      "type": "individual",
-      "activityType": "investigacion"
+      "activityType": "practica",
+      "category": "Desarrollo web",
+      "technologies": ["HTML5", "CSS3"]
     },
     {
       "id": "semantica-html",
-      "title": "semantica.html",
-      "description": "Archivo HTML enfocado en etiquetas y estructura semántica.",
+      "title": "Pruebas de etiquetas semánticas (infografia 2 de octubre)",
+      "description": "Práctica de etiquetas semánticas HTML y estilos (práctica de Bootstrap) organizando secciones y elementos semánticos con infografía visual.",
       "subject": "Programación Web I",
+      "date": "2026-10-02",
       "type": "individual",
-      "activityType": "practica"
+      "activityType": "practica",
+      "category": "Desarrollo web",
+      "technologies": ["HTML5", "CSS3", "Bootstrap"]
     },
     {
-      "id": "infografia",
-      "title": "infografia.png",
-      "description": "Imagen de infografía (.png).",
+      "id": "bootstrap-9-octubre-2026",
+      "title": "Boostrap_9 de octubre",
+      "description": "Prácticas individuales de Bootstrap presentadas mediante páginas HTML y capturas de su implementación.",
       "subject": "Programación Web I",
-      "type": "individual"
+      "date": "2026-10-09",
+      "type": "individual",
+      "activityType": "practica",
+      "category": "Desarrollo web",
+      "technologies": ["HTML5", "Bootstrap"]
     },
     {
-      "id": "gitlab-yze",
-      "title": "gitlab YZE.png",
-      "description": "Captura/imagen (.png) relacionada con GitLab (YZE).",
+      "id": "control-versiones-16-noviembre-2026",
+      "title": "Sistemas de control de versiones (16nov .zip)",
+      "description": "Entrega individual sobre sistemas de control de versiones, organizada en un archivo comprimido y acompañada de capturas relacionadas.",
       "subject": "Programación Web I",
-      "type": "individual"
+      "date": "2026-11-16",
+      "type": "individual",
+      "activityType": "investigacion",
+      "category": "Control de versiones",
+      "technologies": ["Git"]
+    },
+    {
+      "id": "github-colaborativo-23-noviembre-2026",
+      "title": "Trabajo colaborativo en GitHub — 23 de noviembre de 2026",
+      "description": "Registro del trabajo colaborativo desarrollado en GitHub con la entrega grupal correspondiente.",
+      "subject": "Programación Web I",
+      "date": "2026-11-23",
+      "type": "grupal",
+      "category": "Control de versiones",
+      "technologies": ["Git", "GitHub"]
+    },
+    {
+      "id": "alternativas-git-github-27-noviembre-2026",
+      "title": "Alternativas a Git y GitHub — 27 de noviembre de 2026",
+      "description": "Investigación comparativa sobre sistemas de control de versiones y plataformas de alojamiento en la nube o autoalojadas.",
+      "subject": "Programación Web I",
+      "date": "2026-11-27",
+      "type": "individual",
+      "activityType": "investigacion",
+      "category": "Control de versiones",
+      "technologies": ["Git", "GitHub"]
     },
     {
       "id": "mapas-mentales-consumo-apis",
-      "title": "Mapas mentales - Consumo de APIs.pdf",
-      "description": "Mapa mental sobre Unidad 4: Consumo de APIs REST (API REST/JSON, reglas JSON, pintado en HTML, fetch/async/await, códigos y métodos HTTP/CRUD, Mock API y errores frecuentes).",
+      "title": "Mapas mentales sobre consumo de APIs",
+      "description": "Presentación gráfica de conceptos sobre el consumo de APIs REST, JSON, métodos HTTP, operaciones CRUD y el uso de APIs simuladas.",
       "subject": "Programación Web I",
       "type": "individual",
-      "activityType": "investigacion"
+      "activityType": "investigacion",
+      "category": "Desarrollo web"
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "id": "index-practica-aplicada",
+      "title": "Index practica aplicada",
+      "description": "Práctica aplicada de una página principal llamada Index, presentada mediante capturas de la interfaz y sus vistas principales.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "category": "Práctica aplicada",
+      "technologies": ["HTML5"]
+    }
+  ],
   "evidence": [
+    {
+      "id": "paginas-web-13-agosto",
+      "title": "PAGINAS WEB 13 agosto 2026",
+      "path": "assets/eduardo/photographs/PAGINAS WEB 13 agosto 2026.jpg",
+      "type": "image",
+      "workId": "paginas-web-13-agosto-2026",
+      "workType": "task"
+    },
+    {
+      "id": "lenguajes-backend-18-agosto",
+      "title": "Lenguajes de Programación en el Backend",
+      "path": "assets/eduardo/photographs/Lenguajes de Programación en el Backend (18 agosto).jpg",
+      "type": "image",
+      "workId": "lenguajes-backend-18-agosto-2026",
+      "workType": "task"
+    },
+    {
+      "id": "tipos-servidores-20-agosto",
+      "title": "INFORME DE SISTEMAS - 20 agosto",
+      "path": "assets/eduardo/photographs/INFORME DE SISTEMAS_GRUPO2 (20agosto).jpg",
+      "type": "image",
+      "workId": "tipos-servidores-20-agosto-2026",
+      "workType": "task"
+    },
+    {
+      "id": "cuestionarios-27-agosto",
+      "title": "Resolución de cuestionarios27 agosto",
+      "path": "assets/eduardo/photographs/Resolución de cuestionarios27 agosto.jpg",
+      "type": "image",
+      "workId": "cuestionarios-27-agosto-2026",
+      "workType": "task"
+    },
+    {
+      "id": "pagina-2-31-agosto",
+      "title": "pagina2 ___31 agosto",
+      "path": "assets/eduardo/photographs/pagina2 ___31 agosto.jpg",
+      "type": "image",
+      "workId": "pagina-2-31-agosto-2026",
+      "workType": "task"
+    },
+    {
+      "id": "tarea-1-11-septiembre",
+      "title": "TAREA 1_11 septiembre",
+      "path": "assets/eduardo/photographs/TAREA 1_11 septiembre.jpg",
+      "type": "image",
+      "workId": "tarea-1-11-septiembre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "auditoria-html-ipfs-14-septiembre",
+      "title": "Auditoria HTML IPFS",
+      "path": "assets/eduardo/photographs/Auditoria HTML IPFS Eduardo Yabeta Zamorano_14septiembre.jpg",
+      "type": "image",
+      "workId": "auditoria-html-ipfs-14-septiembre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "css-14-septiembre",
+      "title": "CSS y style U2",
+      "path": "assets/eduardo/photographs/css_14 septiembre css y style U2.jpg",
+      "type": "image",
+      "workId": "css-14-septiembre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "semantica-html",
+      "title": "Práctica de etiquetas semánticas",
+      "path": "assets/eduardo/photographs/semantica(html).jpg",
+      "type": "image",
+      "workId": "semantica-html",
+      "workType": "task"
+    },
+    {
+      "id": "bootstrapnum2-html",
+      "title": "bootstrapnum2(html)",
+      "path": "assets/eduardo/photographs/bootstrapnum2(html).jpg",
+      "type": "image",
+      "workId": "bootstrap-9-octubre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "bootstrap-index-html",
+      "title": "index(html)",
+      "path": "assets/eduardo/photographs/index(html).jpg",
+      "type": "image",
+      "workId": "bootstrap-9-octubre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "control-versiones-5-noviembre",
+      "title": "5 noviembre",
+      "path": "assets/eduardo/photographs/5 noviembre.jpg",
+      "type": "image",
+      "workId": "control-versiones-16-noviembre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "control-versiones-gitlab-yze",
+      "title": "git lab yze",
+      "path": "assets/eduardo/photographs/git lab yze.jpg",
+      "type": "image",
+      "workId": "control-versiones-16-noviembre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "control-versiones-infografia",
+      "title": "Infografía",
+      "path": "assets/eduardo/photographs/infografia.jpg",
+      "type": "image",
+      "workId": "control-versiones-16-noviembre-2026",
+      "workType": "task"
+    },
     {
       "id": "github-trabajo-colaborativo-23-noviembre",
       "title": "GitHub - Trabajo colaborativo",
@@ -150,6 +293,54 @@
       "type": "github",
       "workId": "github-colaborativo-23-noviembre-2026",
       "workType": "task"
+    },
+    {
+      "id": "github-trabajo-colaborativo-captura",
+      "title": "Captura del trabajo colaborativo",
+      "path": "assets/eduardo/photographs/Github trabajo colaborativo 23nov.jpg",
+      "type": "image",
+      "workId": "github-colaborativo-23-noviembre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "alternativas-git-github-27-noviembre",
+      "title": "Alternativas a Git y GitHub",
+      "path": "assets/eduardo/photographs/Investigacion_Alternativas_Git_GitHub_Eduardo_Yabeta_27nov..jpg",
+      "type": "image",
+      "workId": "alternativas-git-github-27-noviembre-2026",
+      "workType": "task"
+    },
+    {
+      "id": "mapas-mentales-consumo-apis",
+      "title": "Mapas mentales - Consumo de APIs",
+      "path": "assets/eduardo/photographs/mapas mentales consumo de apis.jpg",
+      "type": "image",
+      "workId": "mapas-mentales-consumo-apis",
+      "workType": "task"
+    },
+    {
+      "id": "index-practica-piercing-main",
+      "title": "Piercing studio main",
+      "path": "assets/eduardo/photographs/Piercing studio main.jpg",
+      "type": "image",
+      "workId": "index-practica-aplicada",
+      "workType": "project"
+    },
+    {
+      "id": "index-practica-main-1",
+      "title": "main 1",
+      "path": "assets/eduardo/photographs/main 1.jpg",
+      "type": "image",
+      "workId": "index-practica-aplicada",
+      "workType": "project"
+    },
+    {
+      "id": "index-practica-main-2",
+      "title": "main 2",
+      "path": "assets/eduardo/photographs/main 2.jpg",
+      "type": "image",
+      "workId": "index-practica-aplicada",
+      "workType": "project"
     }
   ]
 }

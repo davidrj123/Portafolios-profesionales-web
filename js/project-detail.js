@@ -141,11 +141,17 @@ export function openWorkDetail(work, evidence, portfolioSubject) {
       const kind = getEvidenceKind(item, target);
       if (kind === "image") {
         const figure = document.createElement("figure");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "detail-evidence-image";
+        button.setAttribute("aria-label", `Ampliar imagen: ${item.title || "Evidencia"}`);
         const image = document.createElement("img");
         image.src = target;
         image.alt = item.title || "Evidencia";
         image.loading = "lazy";
-        figure.append(image);
+        button.append(image);
+        button.addEventListener("click", () => openEvidenceLightbox(target, item.title || "Evidencia"));
+        figure.append(button);
         if (item.title) {
           const caption = document.createElement("figcaption");
           caption.textContent = item.title;
@@ -174,9 +180,125 @@ export function openWorkDetail(work, evidence, portfolioSubject) {
   else dialog.setAttribute("open", "");
 }
 
+function openEvidenceLightbox(target, title) {
+  const lightbox = document.querySelector("[data-evidence-lightbox]");
+  if (!lightbox) return;
+  const image = lightbox.querySelector("[data-evidence-lightbox-image]");
+  const heading = lightbox.querySelector("[data-evidence-lightbox-title]");
+  image.src = target;
+  image.alt = title;
+  image.draggable = false;
+  heading.textContent = title;
+  if (typeof lightbox.showModal === "function") lightbox.showModal();
+  else lightbox.setAttribute("open", "");
+  requestAnimationFrame(() => setEvidenceZoom(lightbox, 1, true));
+}
+
+function setEvidenceZoom(lightbox, scale, resetPosition = false) {
+  const stage = lightbox.querySelector(".evidence-lightbox-image");
+  const image = lightbox.querySelector("[data-evidence-lightbox-image]");
+  if (!image.naturalWidth || !image.naturalHeight || !stage.clientWidth || !stage.clientHeight) return;
+
+  const currentRect = image.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
+  const currentZoom = Number(image.dataset.zoom || 1);
+  const anchorX = resetPosition || !currentRect.width
+    ? .5
+    : Math.min(1, Math.max(0, (stageRect.left + stage.clientWidth / 2 - currentRect.left) / currentRect.width));
+  const anchorY = resetPosition || !currentRect.height
+    ? .5
+    : Math.min(1, Math.max(0, (stageRect.top + stage.clientHeight / 2 - currentRect.top) / currentRect.height));
+  const originX = currentRect.left - stageRect.left + stage.scrollLeft;
+  const originY = currentRect.top - stageRect.top + stage.scrollTop;
+  const zoom = Math.min(3, Math.max(1, scale));
+  const fitScale = Math.min(
+    1,
+    stage.clientWidth / image.naturalWidth,
+    stage.clientHeight / image.naturalHeight
+  );
+  const width = image.naturalWidth * fitScale * zoom;
+  const height = image.naturalHeight * fitScale * zoom;
+
+  image.style.width = `${width}px`;
+  image.style.height = `${height}px`;
+  image.dataset.zoom = String(zoom);
+  stage.classList.toggle("is-zoomed", zoom > 1);
+  stage.scrollLeft = resetPosition
+    ? 0
+    : originX + anchorX * width - stage.clientWidth / 2;
+  stage.scrollTop = resetPosition
+    ? 0
+    : originY + anchorY * height - stage.clientHeight / 2;
+
+  const zoomReset = lightbox.querySelector("[data-evidence-zoom-reset]");
+  if (zoomReset) zoomReset.textContent = `${Math.round(zoom * 100)}%`;
+}
+
 export function initWorkDetail() {
   const dialog = document.querySelector("[data-work-detail]");
   const closeButton = dialog.querySelector("[data-detail-close]");
+  const lightbox = document.querySelector("[data-evidence-lightbox]");
+  const lightboxClose = lightbox?.querySelector("[data-evidence-lightbox-close]");
+  const lightboxImage = lightbox?.querySelector("[data-evidence-lightbox-image]");
+  const zoomOut = lightbox?.querySelector("[data-evidence-zoom-out]");
+  const zoomReset = lightbox?.querySelector("[data-evidence-zoom-reset]");
+  const zoomIn = lightbox?.querySelector("[data-evidence-zoom-in]");
+  const stage = lightbox?.querySelector(".evidence-lightbox-image");
+  if (stage) {
+    stage.tabIndex = 0;
+    stage.setAttribute("aria-label", "Imagen ampliada; usa la rueda o arrastra para desplazarte");
+    let panStart = null;
+    stage.addEventListener("pointerdown", event => {
+      if (Number(lightboxImage.dataset.zoom || 1) <= 1 || event.button !== 0) return;
+      panStart = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        left: stage.scrollLeft,
+        top: stage.scrollTop
+      };
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add("is-panning");
+      event.preventDefault();
+    });
+    stage.addEventListener("pointermove", event => {
+      if (!panStart || event.pointerId !== panStart.pointerId) return;
+      stage.scrollLeft = panStart.left - (event.clientX - panStart.x);
+      stage.scrollTop = panStart.top - (event.clientY - panStart.y);
+    });
+    const stopPanning = event => {
+      if (!panStart || (event && event.pointerId !== panStart.pointerId)) return;
+      panStart = null;
+      stage.classList.remove("is-panning");
+    };
+    stage.addEventListener("pointerup", stopPanning);
+    stage.addEventListener("pointercancel", stopPanning);
+    stage.addEventListener("lostpointercapture", stopPanning);
+  }
+  const currentZoom = () => Number(lightboxImage?.dataset.zoom || 1);
+  zoomOut?.addEventListener("click", () => setEvidenceZoom(lightbox, currentZoom() - .25));
+  zoomReset?.addEventListener("click", () => setEvidenceZoom(lightbox, 1, true));
+  zoomIn?.addEventListener("click", () => setEvidenceZoom(lightbox, currentZoom() + .25));
+  lightboxImage?.addEventListener("load", () =>
+    setEvidenceZoom(lightbox, currentZoom(), true));
+  window.addEventListener("resize", () => {
+    if (lightbox?.open) setEvidenceZoom(lightbox, currentZoom());
+  });
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    if (typeof lightbox.close === "function") lightbox.close();
+    else lightbox.removeAttribute("open");
+  };
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeLightbox();
+    });
+  }
   const closeDialog = () => {
     if (typeof dialog.close === "function") dialog.close();
     else dialog.removeAttribute("open");

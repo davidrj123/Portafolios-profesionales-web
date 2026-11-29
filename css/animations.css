@@ -1,8 +1,12 @@
-/* Animaciones de entrada y microinteracciones. GSAP controla las transiciones principales. */
+/* Animaciones de entrada y microinteracciones. Las transiciones usan Web Animations API. */
 .student-card { animation: card-rise .9s cubic-bezier(.2,.8,.2,1) both; }
 .student-card--violet { animation-delay: .14s; }
-.hero-copy { animation: hero-reveal 1s .12s both; }
-.scroll-cue { animation: cue-reveal 1s 1s both; }
+.hero-copy { animation: hero-reveal 1s .12s both; order: 1; }
+.scroll-cue { animation: cue-reveal 1s 1s both; order: 2; }
+.scroll-arrow { animation: scroll-arrow-bob 1.5s ease-in-out infinite; }
+.student-selection { order: 3; }
+.showcase-values { order: 4; }
+.hero-footer { order: 5; }
 @keyframes card-rise {
   from { opacity: 0; transform: translateY(35px); }
   to { opacity: 1; transform: translateY(0); }
@@ -12,6 +16,10 @@
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 @keyframes cue-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scroll-arrow-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
 
 .screen.is-visible { animation-duration: .38s; }
 .timeline-item {
@@ -23,4 +31,8 @@
 @keyframes timeline-reveal {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow { animation: none; }
 }

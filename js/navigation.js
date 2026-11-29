@@ -1,4 +1,4 @@
-import { runScreenTransition } from "./animations.js";
+import { runContentTransition, runScreenTransition } from "./animations.js";
 
 const screens = {
   selection: document.querySelector("#selection-screen"),
@@ -79,8 +79,15 @@ export function initNavigation({ onOpenStudent, onOpenComparison }) {
     observedSections.forEach(section => observer.observe(section));
   }
   profileLinks.forEach(link => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
       profileLinks.forEach(item => item.classList.toggle("is-active", item === link));
+      const target = document.querySelector(link.getAttribute("href"));
+      const profile = document.querySelector("#profile-screen");
+      if (!target || !profile) return;
+      runContentTransition(profile, () => {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     });
   });
 }
