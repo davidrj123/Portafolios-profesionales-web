@@ -38,4 +38,4 @@ Luego abre [http://127.0.0.1:4173/index.html](http://127.0.0.1:4173/index.html) 
 
 ## GitHub Pages
 
-[https://davidrj123.github.io/Portafolios-profesionales-web/](https://davidrj123.github.io/Portafolios-profesionales-web/)
+**Enlace público:** [https://davidrj123.github.io/Portafolios-profesionales-web/](https://davidrj123.github.io/Portafolios-profesionales-web/)
