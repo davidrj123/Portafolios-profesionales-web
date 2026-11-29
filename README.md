@@ -38,4 +38,4 @@ Luego abre [http://127.0.0.1:4173/index.html](http://127.0.0.1:4173/index.html) 
 
 ## GitHub Pages
 
-**Enlace público:** pendiente de completar cuando el proyecto esté desplegado en la rama `main`.
+[https://davidrj123.github.io/Portafolios-profesionales-web/](https://davidrj123.github.io/Portafolios-profesionales-web/)
