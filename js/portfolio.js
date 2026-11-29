@@ -1,5 +1,6 @@
 import { filterAndSortWorks, normalizeText } from "./filters.js";
 import { openWorkDetail } from "./project-detail.js";
+import { runContentTransition } from "./animations.js";
 
 function emptyPortfolio() {
   return { tasks: [], projects: [], evidence: [] };
@@ -249,7 +250,7 @@ export function renderPortfolio(portfolio) {
   };
 
   search.oninput = update;
-  sort.onchange = update;
+  sort.onchange = () => runContentTransition(workList, update);
   for (const button of filterButtons) {
     button.onclick = () => {
       activeFilter = button.dataset.filter;
@@ -258,7 +259,7 @@ export function renderPortfolio(portfolio) {
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       }
-      update();
+      runContentTransition(workList, update);
     };
   }
   for (const button of categoryFilters.querySelectorAll("button")) {
@@ -269,7 +270,7 @@ export function renderPortfolio(portfolio) {
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       }
-      update();
+      runContentTransition(workList, update);
     };
   }
   update();

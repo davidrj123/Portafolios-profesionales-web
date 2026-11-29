@@ -190,11 +190,15 @@
           </article>
           <article class="capability-card">
             <span class="capability-index">02</span>
-            <div><h3>Tecnologías</h3><p>Información pendiente de registro.</p></div>
+            <div><h3>Tecnologías</h3><div class="capability-tags" data-profile-technologies></div></div>
           </article>
           <article class="capability-card" data-profile-objective hidden>
             <span class="capability-index">03</span>
             <div><h3>Objetivos</h3><p></p></div>
+          </article>
+          <article class="capability-card">
+            <span class="capability-index">04</span>
+            <div><h3>Categorías</h3><div class="capability-tags" data-profile-categories></div></div>
           </article>
         </div>
       </section>
@@ -313,7 +317,18 @@
     <button type="button" class="detail-close" data-detail-close aria-label="Cerrar detalles">×</button>
     <div data-detail-content></div>
   </dialog>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <dialog class="evidence-lightbox" data-evidence-lightbox aria-labelledby="evidence-lightbox-title">
+    <button type="button" class="evidence-lightbox-close" data-evidence-lightbox-close aria-label="Cerrar imagen ampliada">×</button>
+    <h2 id="evidence-lightbox-title" data-evidence-lightbox-title>Imagen ampliada</h2>
+    <div class="evidence-lightbox-controls" aria-label="Controles de zoom">
+      <button type="button" data-evidence-zoom-out aria-label="Alejar imagen">−</button>
+      <button type="button" data-evidence-zoom-reset aria-label="Restablecer zoom">100%</button>
+      <button type="button" data-evidence-zoom-in aria-label="Acercar imagen">+</button>
+    </div>
+    <div class="evidence-lightbox-image">
+      <img data-evidence-lightbox-image src="" alt="">
+    </div>
+  </dialog>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

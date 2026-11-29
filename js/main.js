@@ -3,11 +3,27 @@ import { getPortfolioStats } from "./tasks.js";
 import { loadPortfolios, renderPortfolio, renderTimeline } from "./portfolio.js";
 import { renderComparison } from "./comparison.js";
 import { initNavigation, showScreen } from "./navigation.js";
-import { initEntranceAnimations, runScreenTransition } from "./animations.js";
+import { initEntranceAnimations, initContentAnimations, runScreenTransition } from "./animations.js";
 import { initWorkDetail } from "./project-detail.js";
 
 let students = {};
 let portfolios = {};
+
+function renderProfileTags(container, values) {
+  container.replaceChildren();
+  if (!values.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Información pendiente de registro.";
+    container.append(empty);
+    return;
+  }
+  for (const value of values) {
+    const tag = document.createElement("span");
+    tag.className = "capability-tag";
+    tag.textContent = value;
+    container.append(tag);
+  }
+}
 
 function updateProfile(student) {
   const profile = document.querySelector("#profile-screen");
@@ -27,6 +43,11 @@ function updateProfile(student) {
   document.querySelector('[data-stat="projects"]').textContent = String(stats.projects).padStart(2, "0");
   document.querySelector('[data-stat="categories"]').textContent = String(stats.categories).padStart(2, "0");
   document.querySelector('[data-stat="technologies"]').textContent = String(stats.technologies).padStart(2, "0");
+  renderProfileTags(
+    document.querySelector("[data-profile-technologies]"),
+    portfolio.profile?.technologies?.length ? portfolio.profile.technologies : stats.technologyNames
+  );
+  renderProfileTags(document.querySelector("[data-profile-categories]"), stats.categoryNames);
   document.querySelector(".profile-kicker b").style.color = student.color === "violet" ? "#c16aff" : "#35baff";
   document.querySelector(".profile-glow").style.background = student.color === "violet"
     ? "radial-gradient(ellipse, rgba(193,106,255,.2), transparent 70%)"
@@ -67,12 +88,16 @@ function openStudent(id) {
   runScreenTransition(() => {
     updateProfile(student);
     showScreen("profile");
+    initContentAnimations();
   }, student.color === "violet" ? "#241333" : "#0b2942");
 }
 
 function openComparison() {
   renderComparison(students, portfolios);
-  runScreenTransition(() => showScreen("comparison"), "#111426");
+  runScreenTransition(() => {
+    showScreen("comparison");
+    initContentAnimations();
+  }, "#111426");
 }
 
 function updateStudentCards() {
@@ -114,5 +139,6 @@ async function init() {
   initWorkDetail();
   initNavigation({ onOpenStudent: openStudent, onOpenComparison: openComparison });
   initEntranceAnimations();
+  initContentAnimations();
 }
 init().catch(error => console.error("No se pudo iniciar Academic Showcase.", error));
