@@ -20,7 +20,7 @@
     </nav>
   </header>
 
-  <main class="content-section" style="padding-top: 100px; max-width: 1100px; margin: 0 auto;">
+  <main class="content-section" style="padding-top: 100px; max-width: 1100px; margin: 0 auto; color: #f5f2ff;">
     <section class="profile-hero" style="display:flex; gap:24px; align-items:center; flex-wrap:wrap; margin-bottom:40px;">
       <img src="./assets/photographs/Perfil.jfif" alt="Eduardo Yabeta Zamorano" style="width:120px; height:120px; object-fit:cover; border-radius:16px;">
       <div>
@@ -49,7 +49,7 @@
   </main>
 
   <!-- Visor de imagen con zoom -->
-  <div id="visor" hidden style="position:fixed; inset:0; background:rgba(0,0,0,.85); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999; padding:20px;">
+  <div id="visor" hidden style="position:fixed; inset:0; background:rgba(10,7,20,.92); z-index:999; padding:20px;">
     <button id="cerrar-visor" type="button" style="margin-bottom:12px; padding:8px 16px; cursor:pointer;">Cerrar (✕)</button>
     <img id="visor-img" src="" alt="" style="max-width:90vw; max-height:75vh; transition:transform .25s ease; cursor:zoom-in;">
     <p id="visor-caption" style="color:#fff; margin-top:10px;"></p>
@@ -212,7 +212,7 @@
       });
 
       cont.innerHTML = items.map((t, idx) => `
-        <article style="border:1px solid rgba(193,106,255,.35); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+        <article style="background:rgba(20,14,38,.88); color:#f5f2ff; border:1px solid rgba(193,106,255,.35); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px;">
           <img src="${t.foto}" alt="${t.titulo}" style="width:100%; height:170px; object-fit:cover; border-radius:8px; cursor:pointer;" data-ver-foto="${idx}">
           <small>${t.categoria} · ${t.tipo}${t.fecha ? " · " + t.fecha : ""}</small>
           <h3 style="margin:0; font-size:1.05rem;">${t.titulo}</h3>
@@ -233,10 +233,25 @@
 
     function pintarCronologia() {
       const ol = document.getElementById("lista-cronologia");
-      const conFecha = TRABAJOS_EDUARDO.filter((t) => t.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
-      ol.innerHTML = conFecha.map((t) => `<li><strong>${t.fecha}:</strong> ${t.titulo}</li>`).join("");
-    }
+      ol.style.listStyle = "none";
+      ol.style.paddingLeft = "24px";
+      ol.style.borderLeft = "2px solid rgba(193,106,255,.55)";
+      ol.style.display = "flex";
+      ol.style.flexDirection = "column";
+      ol.style.gap = "12px";
 
+      const conFecha = TRABAJOS_EDUARDO
+        .filter((t) => t.fecha)
+        .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+      ol.innerHTML = conFecha.map((t, i) => `
+        <li style="position:relative; padding:10px 14px; border-radius:10px; background:rgba(20,14,38,.82); border:1px solid rgba(193,106,255,.28); color:#f5f2ff; opacity:1;">
+          <span style="display:inline-block; font-size:.82rem; color:#d8a8ff; font-weight:600; margin-bottom:2px;">#${i + 1} · ${t.fecha}</span>
+          <div style="font-weight:500;">${t.titulo}</div>
+          ${t.link ? `<div style="margin-top:6px;"><a href="${t.link}" target="_blank" rel="noopener noreferrer" style="color:#c16aff; text-decoration:none; font-size:.9rem;">Abrir trabajo ↗</a></div>` : ""}
+        </li>
+      `).join("");
+    }
     document.getElementById("filtros").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-tipo]");
       if (!btn) return;
@@ -260,7 +275,7 @@
       visorImg.src = item.foto;
       visorImg.alt = item.titulo;
       document.getElementById("visor-caption").textContent = item.titulo;
-      visor.hidden = false;
+      visor.hidden = false; visor.style.display = "flex";
     });
 
     visorImg.addEventListener("click", () => {
@@ -270,7 +285,7 @@
     });
 
     document.getElementById("cerrar-visor").addEventListener("click", () => {
-      visor.hidden = true;
+      visor.hidden = true; visor.style.display = "none";
     });
 
     pintarTrabajos();
@@ -278,3 +293,6 @@
   </script>
 </body>
 </html>
+
+
+
