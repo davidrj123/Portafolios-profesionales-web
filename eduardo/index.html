@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio — Eduardo Yabeta Zamorano</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+<body class="profile--violet">
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">E<span>/</span>Y</span>
+      <span class="brand-name">EDUARDO<br>PORTAFOLIO</span>
+    </a>
+    <nav class="desktop-nav">
+      <a class="nav-link" href="../index.html">Inicio general</a>
+      <a class="nav-link is-active" href="#trabajos">Trabajos</a>
+      <a class="nav-link" href="#cronologia">Cronología</a>
+    </nav>
+  </header>
+
+  <main class="content-section" style="padding-top: 100px; max-width: 1100px; margin: 0 auto;">
+    <section class="profile-hero" style="display:flex; gap:24px; align-items:center; flex-wrap:wrap; margin-bottom:40px;">
+      <img src="./assets/photographs/Perfil.jfif" alt="Eduardo Yabeta Zamorano" style="width:120px; height:120px; object-fit:cover; border-radius:16px;">
+      <div>
+        <span class="eyebrow">PORTAFOLIO INDEPENDIENTE · PROGRAMACIÓN WEB I</span>
+        <h1 style="margin:6px 0;">Eduardo Yabeta Zamorano</h1>
+        <p>Ingeniería de Sistemas Informáticos · Segundo Semestre</p>
+        <p><strong>Objetivo:</strong> Ingeniero Cloud (Cloud Engineer) o Ingeniero de Seguridad en la Nube (Cloud Security Engineer).</p>
+      </div>
+    </section>
+
+    <section id="trabajos">
+      <h2>Trabajos realizados</h2>
+      <div style="margin: 16px 0; display:flex; gap:8px; flex-wrap:wrap;" id="filtros">
+        <button type="button" class="work-filter is-active" data-tipo="todos">Todos</button>
+        <button type="button" class="work-filter" data-tipo="individual">Individuales</button>
+        <button type="button" class="work-filter" data-tipo="grupal">Grupales</button>
+        <button type="button" class="work-filter" data-tipo="con-link">Con enlace</button>
+      </div>
+      <div id="lista-trabajos" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px;"></div>
+    </section>
+
+    <section id="cronologia" style="margin-top:50px;">
+      <h2>Cronología</h2>
+      <ol id="lista-cronologia"></ol>
+    </section>
+  </main>
+
+  <!-- Visor de imagen con zoom -->
+  <div id="visor" hidden style="position:fixed; inset:0; background:rgba(0,0,0,.85); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999; padding:20px;">
+    <button id="cerrar-visor" type="button" style="margin-bottom:12px; padding:8px 16px; cursor:pointer;">Cerrar (✕)</button>
+    <img id="visor-img" src="" alt="" style="max-width:90vw; max-height:75vh; transition:transform .25s ease; cursor:zoom-in;">
+    <p id="visor-caption" style="color:#fff; margin-top:10px;"></p>
+    <small style="color:#ccc;">Haz clic en la imagen para hacer zoom</small>
+  </div>
+
+  <script>
+    // Aquí puedes agregar o completar el "link" de cada trabajo (ej: "https://...")
+    const TRABAJOS_EDUARDO = [
+      {
+        titulo: "PÁGINAS WEB — 13 de agosto de 2026",
+        fecha: "2026-08-13",
+        tipo: "individual",
+        categoria: "Redes y servicios",
+        descripcion: "Investigación sobre páginas web con capturas, dominios, nslookup y tipos de páginas.",
+        foto: "./assets/photographs/PAGINAS WEB 13 agosto 2026.jpg",
+        link: ""
+      },
+      {
+        titulo: "Lenguajes de Programación en el Backend — 18 de agosto de 2026",
+        fecha: "2026-08-18",
+        tipo: "individual",
+        categoria: "Desarrollo web",
+        descripcion: "Análisis comparativo de diez lenguajes de programación para backend.",
+        foto: "./assets/photographs/Lenguajes de Programación en el Backend (18 agosto).jpg",
+        link: ""
+      },
+      {
+        titulo: "Informe de Sistemas — Tipos de servidores — 20 de agosto de 2026",
+        fecha: "2026-08-20",
+        tipo: "grupal",
+        categoria: "Redes y servicios",
+        descripcion: "Informe grupal sobre servidores FTP/FTPS/SFTP, comandos y seguridad.",
+        foto: "./assets/photographs/INFORME DE SISTEMAS_GRUPO2 (20agosto).jpg",
+        link: ""
+      },
+      {
+        titulo: "Resolución de cuestionarios — 27 de agosto de 2026",
+        fecha: "2026-08-27",
+        tipo: "individual",
+        categoria: "Redes y servicios",
+        descripcion: "Cuestionarios sobre redes, seguridad y servicios de acceso.",
+        foto: "./assets/photographs/Resolución de cuestionarios27 agosto.jpg",
+        link: ""
+      },
+      {
+        titulo: "Página 2 en HTML — 31 de agosto de 2026",
+        fecha: "2026-08-31",
+        tipo: "individual",
+        categoria: "Desarrollo web",
+        descripcion: "Práctica individual de desarrollo en HTML.",
+        foto: "./assets/photographs/pagina2 ___31 agosto.jpg",
+        link: "https://grand-beijinho-4eb62f.netlify.app"
+      },
+      {
+        titulo: "Tarea 1 de HTML — 11 de septiembre de 2026",
+        fecha: "2026-09-11",
+        tipo: "individual",
+        categoria: "Desarrollo web",
+        descripcion: "Primera práctica individual de HTML.",
+        foto: "./assets/photographs/TAREA 1_11 septiembre.jpg",
+        link: "https://gentle-centaur-022822.netlify.app"
+      },
+      {
+        titulo: "Auditoría HTML de IPFS — 14 de septiembre de 2026",
+        fecha: "2026-09-14",
+        tipo: "individual",
+        categoria: "Desarrollo web",
+        descripcion: "Revisión de etiquetas semánticas, encabezados, listas y formularios en IPFS.",
+        foto: "./assets/photographs/Auditoria HTML IPFS Eduardo Yabeta Zamorano_14septiembre.jpg",
+        link: ""
+      },
+      {
+        titulo: "Práctica de CSS y estilos U2 — 14 de septiembre de 2026",
+        fecha: "2026-09-14",
+        tipo: "individual",
+        categoria: "Desarrollo web",
+        descripcion: "Práctica de HTML y CSS con hojas de estilo.",
+        foto: "./assets/photographs/css_14 septiembre css y style U2.jpg",
+        link: "https://rococo-dusk-f9f0e0.netlify.app"
+      },
+      {
+        titulo: "Etiquetas semánticas e infografía — 2 de octubre de 2026",
+        fecha: "2026-10-02",
+        tipo: "individual",
+        categoria: "Desarrollo web",
+        descripcion: "Práctica de etiquetas semánticas HTML y estilos.",
+        foto: "./assets/photographs/semantica(html).jpg",
+        link: "https://comfy-daifuku-5c91d1.netlify.app",
+        link2: "https://dainty-moxie-e013cb.netlify.app"
+      },
+      {
+        titulo: "Práctica de Bootstrap — 9 de octubre de 2026",
+        fecha: "2026-10-09",
+        tipo: "individual",
+        categoria: "Desarrollo web",
+        descripcion: "Prácticas de páginas HTML con Bootstrap.",
+        foto: "./assets/photographs/index(html).jpg",
+        link: "https://wonderful-youtiao-428b49.netlify.app",
+        link2: "https://dreamy-chebakia-45b0da.netlify.app"
+      },
+      {
+        titulo: "Sistemas de control de versiones — 16 de noviembre de 2026",
+        fecha: "2026-11-16",
+        tipo: "individual",
+        categoria: "Control de versiones",
+        descripcion: "Entrega sobre control de versiones, GitLab e infografía.",
+        foto: "./assets/photographs/infografia.jpg",
+        link: ""
+      },
+      {
+        titulo: "Trabajo colaborativo en GitHub — 23 de noviembre de 2026",
+        fecha: "2026-11-23",
+        tipo: "grupal",
+        categoria: "Control de versiones",
+        descripcion: "Trabajo colaborativo en GitHub.",
+        foto: "./assets/photographs/Github trabajo colaborativo 23nov.jpg",
+        link: "https://github.com/davidrj123/Buen-dia-pagina-web?classId=23a3dbc3-dd74-4f85-b46c-646e8f85a103&assignmentId=ac758175-9916-44a3-8224-bc025cf195a0&submissionId=12211100-3f01-9246-f601-07d9b97b0a58",
+        link2: "https://darling-hummingbird-5643d8.netlify.app"
+
+      },
+      {
+        titulo: "Alternativas a Git y GitHub — 27 de noviembre de 2026",
+        fecha: "2026-11-27",
+        tipo: "individual",
+        categoria: "Control de versiones",
+        descripcion: "Investigación comparativa sobre alternativas a Git y GitHub.",
+        foto: "./assets/photographs/Investigacion_Alternativas_Git_GitHub_Eduardo_Yabeta_27nov..jpg",
+        link: ""
+      },
+      {
+        titulo: "Mapas mentales sobre consumo de APIs",
+        fecha: "",
+        tipo: "individual",
+        categoria: "Desarrollo web",
+        descripcion: "Conceptos de APIs REST, JSON, métodos HTTP y CRUD.",
+        foto: "./assets/photographs/mapas mentales consumo de apis.jpg",
+        link: ""
+      },
+      {
+        titulo: "Index práctica aplicada",
+        fecha: "",
+        tipo: "individual",
+        categoria: "Práctica aplicada",
+        descripcion: "Práctica aplicada de página principal Index.",
+        foto: "./assets/photographs/Piercing studio main.jpg",
+        link: "https://splendorous-sprite-4b833d.netlify.app"
+      }
+    ];
+
+    let filtroActual = "todos";
+
+    function pintarTrabajos() {
+      const cont = document.getElementById("lista-trabajos");
+      const items = TRABAJOS_EDUARDO.filter((t) => {
+        if (filtroActual === "individual") return t.tipo === "individual";
+        if (filtroActual === "grupal") return t.tipo === "grupal";
+        if (filtroActual === "con-link") return Boolean(t.link);
+        return true;
+      });
+
+      cont.innerHTML = items.map((t, idx) => `
+        <article style="border:1px solid rgba(193,106,255,.35); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+          <img src="${t.foto}" alt="${t.titulo}" style="width:100%; height:170px; object-fit:cover; border-radius:8px; cursor:pointer;" data-ver-foto="${idx}">
+          <small>${t.categoria} · ${t.tipo}${t.fecha ? " · " + t.fecha : ""}</small>
+          <h3 style="margin:0; font-size:1.05rem;">${t.titulo}</h3>
+          <p style="margin:0; font-size:.92rem;">${t.descripcion}</p>
+          <div style="margin-top:auto; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="button" data-ver-foto="${idx}" style="padding:6px 10px; cursor:pointer;">Ver captura</button>
+            ${t.link
+              ? `<a href="${t.link}" target="_blank" rel="noopener noreferrer">Abrir trabajo 1 ↗</a>`
+              : `<span style="opacity:.7; font-size:.85rem;">Sin enlace aún</span>`}
+            ${t.link2
+              ? `<a href="${t.link2}" target="_blank" rel="noopener noreferrer">Abrir trabajo 2 ↗</a>`
+              : ""}
+          </div>
+
+        </article>
+      `).join("");
+    }
+
+    function pintarCronologia() {
+      const ol = document.getElementById("lista-cronologia");
+      const conFecha = TRABAJOS_EDUARDO.filter((t) => t.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
+      ol.innerHTML = conFecha.map((t) => `<li><strong>${t.fecha}:</strong> ${t.titulo}</li>`).join("");
+    }
+
+    document.getElementById("filtros").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tipo]");
+      if (!btn) return;
+      filtroActual = btn.dataset.tipo;
+      document.querySelectorAll("#filtros button").forEach((b) => b.classList.toggle("is-active", b === btn));
+      pintarTrabajos();
+    });
+
+    const visor = document.getElementById("visor");
+    const visorImg = document.getElementById("visor-img");
+    let zoom = false;
+
+    document.getElementById("lista-trabajos").addEventListener("click", (e) => {
+      const el = e.target.closest("[data-ver-foto]");
+      if (!el) return;
+      const item = TRABAJOS_EDUARDO[Number(el.dataset.verFoto)];
+      if (!item) return;
+      zoom = false;
+      visorImg.style.transform = "scale(1)";
+      visorImg.style.cursor = "zoom-in";
+      visorImg.src = item.foto;
+      visorImg.alt = item.titulo;
+      document.getElementById("visor-caption").textContent = item.titulo;
+      visor.hidden = false;
+    });
+
+    visorImg.addEventListener("click", () => {
+      zoom = !zoom;
+      visorImg.style.transform = zoom ? "scale(1.8)" : "scale(1)";
+      visorImg.style.cursor = zoom ? "zoom-out" : "zoom-in";
+    });
+
+    document.getElementById("cerrar-visor").addEventListener("click", () => {
+      visor.hidden = true;
+    });
+
+    pintarTrabajos();
+    pintarCronologia();
+  </script>
+</body>
+</html>
