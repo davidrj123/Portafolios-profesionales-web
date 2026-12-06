@@ -1,5 +1,5 @@
 
-const DATA_URL = "../data/guillermo/portfolio.json";
+const DATA_URL = "../data/guillermo/portfolio.json?v=89e1917";
 
 const normalize = value => String(value ?? "")
   .normalize("NFD")
