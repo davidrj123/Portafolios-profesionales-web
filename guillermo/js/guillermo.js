@@ -37,6 +37,41 @@ function makeSection(title, value, isList = false) {
   return section;
 }
 
+function makeEvidenceSection(evidence) {
+  if (!Array.isArray(evidence) || !evidence.length) return null;
+
+  const section = document.createElement("section");
+  section.className = "dialog-section dialog-evidence";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Evidencia del trabajo";
+
+  const gallery = document.createElement("div");
+  gallery.className = "evidence-gallery";
+
+  evidence.forEach(item => {
+    if (!item?.src) return;
+
+    const figure = document.createElement("figure");
+    figure.className = "evidence-figure";
+
+    const image = document.createElement("img");
+    image.src = item.src;
+    image.alt = item.alt || "Evidencia de la actividad";
+    image.loading = "lazy";
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = item.caption || "Material incluido en la entrega original.";
+
+    figure.append(image, caption);
+    gallery.append(figure);
+  });
+
+  if (!gallery.children.length) return null;
+  section.append(heading, gallery);
+  return section;
+}
+
 function openDetails(work, kind) {
   const dialog = $("[data-detail-dialog]");
   const content = $("[data-dialog-content]");
@@ -51,8 +86,23 @@ function openDetails(work, kind) {
   title.textContent = work.title;
 
   content.append(category, title);
+  if (work.image) {
+    const figure = document.createElement("figure");
+    figure.className = "dialog-evidence";
+    const image = document.createElement("img");
+    image.src = `../${work.image}`;
+    image.alt = work.imageAlt || `Evidencia visual de ${work.title}`;
+    image.loading = "lazy";
+    const caption = document.createElement("figcaption");
+    caption.textContent = "Recurso visual extraído de los archivos originales del proyecto.";
+    figure.append(image, caption);
+    content.append(figure);
+  }
   const description = makeSection("Descripción", work.fullDescription || work.description);
   if (description) content.append(description);
+
+  const evidence = makeEvidenceSection(work.evidence);
+  if (evidence) content.append(evidence);
 
   const metadata = [];
   if (work.subject) metadata.push(work.subject);
@@ -106,13 +156,22 @@ function renderProjects(projects) {
 
     const visual = document.createElement("div");
     visual.className = "project-visual";
+    if (project.image) {
+      const image = document.createElement("img");
+      image.className = "project-evidence-image";
+      image.src = `../${project.image}`;
+      image.alt = project.imageAlt || `Imagen de ${project.title}`;
+      image.loading = "lazy";
+      visual.append(image);
+    }
     const number = document.createElement("span");
     number.className = "project-number";
     number.textContent = `PROJECT / ${String(index + 1).padStart(2, "0")}`;
     const monogram = document.createElement("span");
     monogram.textContent = project.title.includes("Blue Lock") ? "BL" :
       project.title.includes("Sonora") ? "S." : "BN";
-    visual.append(number, monogram);
+    visual.append(number);
+    if (!project.image) visual.append(monogram);
 
     const category = document.createElement("span");
     category.className = "project-category";
@@ -142,26 +201,22 @@ function renderProjects(projects) {
   });
 }
 
-function matchesFilter(work, kind, filter) {
+function matchesFilter(work, filter) {
   if (filter === "all") return true;
-  if (filter === "project") return kind === "project";
-  if (filter === "individual") return kind === "task" && work.type === "individual";
-  if (filter === "grupal") return kind === "task" && work.type === "grupal";
+  if (filter === "individual") return work.type === "individual";
+  if (filter === "grupal") return work.type === "grupal";
   if (filter === "practice") return normalize(work.activityType).includes("practica");
   if (filter === "investigation") return normalize(work.activityType).includes("investigacion");
   return true;
 }
 
-function renderActivities(tasks, projects) {
+function renderActivities(tasks) {
   const container = $("[data-activity-list]");
   const empty = $("[data-empty-results]");
   const search = $("[data-search]");
   const count = $("[data-result-count]");
   const filters = [...document.querySelectorAll("[data-filter]")];
-  const allWorks = [
-    ...tasks.map(work => ({ ...work, kind: "task" })),
-    ...projects.map(work => ({ ...work, kind: "project" }))
-  ];
+  const allWorks = tasks.map(work => ({ ...work, kind: "task" }));
   let activeFilter = "all";
 
   const update = () => {
@@ -171,12 +226,12 @@ function renderActivities(tasks, projects) {
         work.title, work.description, work.fullDescription, work.category,
         work.activityType, ...(work.technologies || [])
       ].join(" "));
-      return matchesFilter(work, work.kind, activeFilter) && (!query || text.includes(query));
+      return matchesFilter(work, activeFilter) && (!query || text.includes(query));
     });
 
     container.replaceChildren();
     empty.hidden = visible.length > 0;
-    count.textContent = `${visible.length} ${visible.length === 1 ? "RESULTADO" : "RESULTADOS"}`;
+    count.textContent = `${visible.length} ${visible.length === 1 ? "ACTIVIDAD" : "ACTIVIDADES"}`;
 
     visible.forEach((work, index) => {
       const card = document.createElement("article");
@@ -185,6 +240,20 @@ function renderActivities(tasks, projects) {
       const number = document.createElement("span");
       number.className = "activity-index";
       number.textContent = String(index + 1).padStart(2, "0");
+
+      const evidence = document.createElement("div");
+      evidence.className = "activity-thumb";
+      const evidenceImage = work.evidence?.[0];
+      if (evidenceImage?.src) {
+        const image = document.createElement("img");
+        image.src = evidenceImage.src;
+        image.alt = evidenceImage.alt || `Evidencia de ${work.title}`;
+        image.loading = "lazy";
+        evidence.append(image);
+      } else {
+        evidence.classList.add("activity-thumb--empty");
+        evidence.textContent = "SIN\nEVIDENCIA";
+      }
 
       const info = document.createElement("div");
       info.className = "activity-info";
@@ -205,10 +274,12 @@ function renderActivities(tasks, projects) {
         day: "2-digit", month: "short", year: "numeric"
       }) : null;
       const metaValues = [
-        work.kind === "project" ? "Proyecto" : work.type === "grupal" ? "Colaborativa" : "Individual",
+        work.type === "grupal" ? "Colaborativa" : "Individual",
         work.activityType,
         formattedDate,
-        work.dateStatus === "referencia" ? "Fecha de referencia" : null
+        work.dateStatus === "referencia" ? "Fecha de referencia" :
+          work.dateStatus === "confirmada" ? "Fecha confirmada" : null,
+        evidenceImage ? "Evidencia disponible" : "Evidencia pendiente"
       ].filter(Boolean);
       metaValues.forEach(value => {
         const item = document.createElement("span");
@@ -221,11 +292,11 @@ function renderActivities(tasks, projects) {
       const open = document.createElement("button");
       open.type = "button";
       open.className = "activity-open";
-      open.setAttribute("aria-label", `Ver detalles de ${work.title}`);
+      open.setAttribute("aria-label", `Ver evidencia y detalles de ${work.title}`);
       open.textContent = "↗";
-      open.addEventListener("click", () => openDetails(work, work.kind));
+      open.addEventListener("click", () => openDetails(work, "task"));
 
-      card.append(number, info, open);
+      card.append(number, evidence, info, open);
       container.append(card);
     });
 
@@ -363,7 +434,7 @@ async function init() {
     renderTags("[data-technologies]", profile.technologies, "Tecnologías por registrar.");
     renderStats(portfolio);
     renderProjects(portfolio.projects || []);
-    renderActivities(portfolio.tasks || [], portfolio.projects || []);
+    renderActivities(portfolio.tasks || []);
     renderTimeline(portfolio.tasks || [], portfolio.projects || []);
     observeReveals();
   } catch (error) {

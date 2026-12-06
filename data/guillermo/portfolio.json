@@ -38,7 +38,15 @@
       "reflection": "Estas prácticas establecen la base para construir páginas más completas y separar correctamente la estructura del diseño.",
       "date": "2026-08-31",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/fundamentos-html.webp",
+          "alt": "Evidencia de Prácticas de estructura y fundamentos HTML",
+          "caption": "Vista de la práctica estudiohtml.html, incluida en el archivo Tareas web.zip.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "formularios-html",
@@ -56,7 +64,15 @@
       "reflection": "Los formularios permiten que una página pase de presentar información a recibir datos de las personas que la utilizan.",
       "date": "2026-09-11",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/formularios-html.webp",
+          "alt": "Evidencia de Práctica de formularios HTML",
+          "caption": "Vista de la práctica Practica forms.html, incluida en el archivo Tareas web.zip.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "css-externo",
@@ -75,7 +91,15 @@
       "reflection": "Mantener los estilos en un archivo independiente facilita el mantenimiento y la reutilización del diseño.",
       "date": "2026-09-14",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/css-externo.webp",
+          "alt": "Evidencia de Práctica de CSS externo",
+          "caption": "Vista de la práctica Cssexterno.html y sus estilos externos.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "etiquetas-semanticas",
@@ -94,7 +118,15 @@
       "reflection": "Una estructura semántica clara mejora la comprensión del código y aporta una base más accesible para la interfaz.",
       "date": "2026-10-02",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/etiquetas-semanticas.webp",
+          "alt": "Evidencia de Práctica de etiquetas semánticas HTML",
+          "caption": "Vista del ejercicio Ejemplosindivs.html sobre estructura semántica.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "bootstrap-practicas",
@@ -113,7 +145,15 @@
       "reflection": "Un framework CSS permite construir interfaces consistentes con mayor rapidez, siempre que se comprenda la estructura que genera.",
       "date": "2026-10-09",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/bootstrap-practicas.webp",
+          "alt": "Evidencia de Prácticas de maquetación con Bootstrap",
+          "caption": "Vista de la práctica boostrap 1.html incluida en el material original.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "selectores-javascript",
@@ -129,7 +169,15 @@
         "DOM"
       ],
       "learnings": "Selección de elementos por identificador, clase, etiqueta y atributo name; diferencias entre los métodos de selección.",
-      "reflection": "Comprender los selectores es esencial para conectar la lógica JavaScript con los elementos que componen una página."
+      "reflection": "Comprender los selectores es esencial para conectar la lógica JavaScript con los elementos que componen una página.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/selectores-javascript.webp",
+          "alt": "Evidencia de Investigación sobre selectores JavaScript",
+          "caption": "Página del informe Investigación selectores js.docx con conceptos y ejemplos del DOM.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "color-tipografia-iconografia",
@@ -148,7 +196,15 @@
       "reflection": "Las decisiones visuales deben ayudar a comunicar y organizar el contenido, no limitarse a decorar la página.",
       "date": "2026-09-14",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/color-tipografia-iconografia.webp",
+          "alt": "Evidencia de Investigación: color, tipografía e iconografía en HTML y CSS",
+          "caption": "Página del informe Uso del color, tipografía e iconografía en HTML y CSS.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "investigacion-fundamentos-web",
@@ -166,7 +222,15 @@
       "reflection": "Conocer el ecosistema web ayuda a identificar qué tipo de solución conviene construir según su propósito.",
       "date": "2026-08-13",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/investigacion-fundamentos-web.webp",
+          "alt": "Evidencia de Investigación sobre fundamentos de la web",
+          "caption": "Página del documento Tarea Programacion Web (1).docx con ejemplos de sitios web.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "lenguajes-frontend",
@@ -193,7 +257,15 @@
       "reflection": "Comparar tecnologías permite comprender que el desarrollo frontend dispone de distintas herramientas y enfoques para resolver necesidades diferentes.",
       "date": "2026-08-18",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/lenguajes-frontend.webp",
+          "alt": "Evidencia de Investigación: lenguajes y tecnologías frontend",
+          "caption": "Primera página del documento LENGUAJES DE PROGRAMACION EN EL FRONTEND.pdf.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "cuestionarios-servicios-red",
@@ -218,7 +290,15 @@
       "learnings": "Conceptos y funciones generales de distintos servicios de red, colaboración, comunicación y administración de datos.",
       "reflection": "Los cuestionarios permiten relacionar el desarrollo web con los servicios e infraestructuras que hacen posible la comunicación y disponibilidad de aplicaciones.",
       "dateStatus": "confirmada",
-      "dateSource": "CUESTIONARIOS.pdf"
+      "dateSource": "CUESTIONARIOS.pdf",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/cuestionarios-servicios-red.webp",
+          "alt": "Evidencia de Cuestionarios sobre servicios y sistemas de red",
+          "caption": "Página 2 de CUESTIONARIOS.pdf, con el bloque de preguntas sobre DHCP.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "alternativas-git-github",
@@ -237,7 +317,21 @@
       "learnings": "Diferencias entre herramientas de control de versiones y servicios que alojan repositorios y facilitan la colaboración.",
       "reflection": "Conocer alternativas permite elegir herramientas de trabajo colaborativo de acuerdo con las necesidades de cada proyecto.",
       "dateStatus": "confirmada",
-      "dateSource": "Alternativas github.docx"
+      "dateSource": "Alternativas github.docx",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/alternativas-git-github.webp",
+          "alt": "Evidencia de Investigación: alternativas a Git y GitHub",
+          "caption": "Portada del informe Alternativas github.docx, con autor y fecha de entrega.",
+          "source": "Tareas web.zip"
+        },
+        {
+          "src": "../assets/guillermo/evidence/tasks/alternativas-git-github-pagina2.webp",
+          "alt": "Página 2 del informe sobre alternativas a Git y GitHub",
+          "caption": "Página 2 del informe: introducción y comparación de sistemas de control de versiones.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "servidor-proxy-presentacion",
@@ -256,7 +350,15 @@
       "reflection": "La presentación permite explicar el concepto de proxy de forma visual y distinguirlo de su configuración técnica.",
       "date": "2026-08-20",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/servidor-proxy-presentacion.webp",
+          "alt": "Evidencia de Presentación académica: servidor proxy",
+          "caption": "Primera diapositiva del archivo SERVIDOR PROXY (1).pdf.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "guia-practica-squid",
@@ -274,7 +376,15 @@
         "Firewall"
       ],
       "learnings": "Configuración de un servicio proxy, control de acceso mediante ACL y verificación de solicitudes a través del servicio.",
-      "reflection": "La práctica conecta los conceptos de redes con la configuración de un servicio que puede administrarse y comprobarse mediante procedimientos técnicos."
+      "reflection": "La práctica conecta los conceptos de redes con la configuración de un servicio que puede administrarse y comprobarse mediante procedimientos técnicos.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/guia-practica-squid.webp",
+          "alt": "Evidencia de Guía práctica: instalación y configuración de Squid",
+          "caption": "Primera página de la guía práctica Servidor proxy 1.pdf.",
+          "source": "Tareas web.zip"
+        }
+      ]
     },
     {
       "id": "buen-dia-manos-hogar",
@@ -296,7 +406,15 @@
       "reflection": "El trabajo colaborativo requiere dividir responsabilidades y mantener coherencia entre las partes desarrolladas por cada integrante.",
       "date": "2026-11-23",
       "dateStatus": "referencia",
-      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/buen-dia-manos-hogar.webp",
+          "alt": "Evidencia de Buen Día — Manos al Hogar",
+          "caption": "Vista de servicio1.html, sección Manos al Hogar del proyecto colaborativo Buen Día.",
+          "source": "Tareas web.zip"
+        }
+      ]
     }
   ],
   "projects": [
@@ -313,7 +431,9 @@
         "Bootstrap"
       ],
       "learnings": "Composición de una página temática, organización visual del contenido y uso de Bootstrap para la maquetación.",
-      "reflection": "El proyecto permite aplicar conceptos de estructura y diseño en una interfaz con una identidad visual definida."
+      "reflection": "El proyecto permite aplicar conceptos de estructura y diseño en una interfaz con una identidad visual definida.",
+      "image": "assets/guillermo/evidence/projects/blue-lock.webp",
+      "imageAlt": "Imagen principal original del proyecto Blue Lock — Ego Album."
     },
     {
       "id": "sonora-mundo-musical",
@@ -328,7 +448,9 @@
         "Bootstrap"
       ],
       "learnings": "Organización de contenido temático, composición de secciones y aplicación de estilos para presentar productos o instrumentos.",
-      "reflection": "Una identidad visual coherente ayuda a que el contenido de una página tenga una presentación reconocible y ordenada."
+      "reflection": "Una identidad visual coherente ayuda a que el contenido de una página tenga una presentación reconocible y ordenada.",
+      "image": "assets/guillermo/evidence/projects/sonora.webp",
+      "imageAlt": "Composición de fotografías de instrumentos incluidas en Sonora — Mundo Musical."
     },
     {
       "id": "banconova-dom",
@@ -344,7 +466,9 @@
         "DOM"
       ],
       "learnings": "Escucha y gestión de eventos, selección y modificación de elementos del DOM, validación de formularios y actualización de contenido en respuesta a la interacción.",
-      "reflection": "La práctica muestra cómo JavaScript permite convertir una página estática en una interfaz que responde a las acciones del usuario."
+      "reflection": "La práctica muestra cómo JavaScript permite convertir una página estática en una interfaz que responde a las acciones del usuario.",
+      "image": "assets/guillermo/evidence/projects/banconova.webp",
+      "imageAlt": "Ilustración original incluida en los recursos de la aplicación BancoNova."
     }
   ],
   "evidence": []
