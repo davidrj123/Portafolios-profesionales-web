@@ -696,3 +696,64 @@ body.theme-light .timeline-step::before { border-color:#dcecf5; }
   .timeline-step::before { top:23px;left:-22px; }
 }
 @media(prefers-reduced-motion:reduce) { body::after { animation:none; } }
+
+
+/* Contacto personal */
+.contact-section {
+  position: relative;
+  padding: clamp(90px, 12vw, 160px) var(--page-gutter);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(125deg, rgba(9,24,40,.96), rgba(5,13,23,.98));
+}
+.contact-heading { max-width: 760px; margin-bottom: 54px; }
+.contact-heading h2 {
+  margin: 24px 0 18px;
+  font: 500 clamp(46px, 7vw, 92px)/.98 var(--font-display);
+  letter-spacing: -.075em;
+}
+.contact-heading h2 em { color: var(--blue-bright); font-style: normal; }
+.contact-heading p { max-width: 480px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.contact-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.contact-card {
+  position: relative; min-height: 205px; display: flex; flex-direction: column;
+  justify-content: flex-end; gap: 12px; padding: 26px;
+  border: 1px solid rgba(139,220,255,.19); border-radius: 7px;
+  background: linear-gradient(145deg,rgba(17,43,66,.78),rgba(6,17,29,.92));
+  transition: border-color .2s ease, transform .2s ease;
+}
+.contact-card:hover { transform: translateY(-4px); border-color: var(--blue-bright); }
+.contact-card-index { color: var(--blue-bright); font: 9px var(--font-mono); letter-spacing: .14em; }
+.contact-card-icon { position: absolute; top: 22px; right: 24px; color: var(--blue-bright); font-size: 22px; }
+.contact-card strong { overflow-wrap: anywhere; font: 500 clamp(17px,2vw,23px)/1.25 var(--font-display); }
+.contact-card-action { color: var(--muted); font-size: 11px; }
+body.theme-light .contact-section { background: linear-gradient(125deg,#e8f2f8,#dcebf4); }
+body.theme-light .contact-card { background: linear-gradient(145deg,#fff,#e4eff6); border-color: rgba(17,91,132,.18); }
+@media(max-width:760px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-card { min-height: 160px; }
+}
+
+/* Ajustes de rendimiento: conservar la estética reduciendo trabajo continuo de la GPU */
+html { scroll-behavior: auto; }
+body { background-attachment: scroll !important; }
+body::after, .ambient--one, .ambient--two,
+.art-orbit--outer, .art-core, .project-visual::before, .project-visual::after {
+  animation: none !important;
+}
+.ambient { filter: blur(55px) !important; opacity: .09 !important; }
+.noise { display: none; }
+.section-rail, .hero-controls .theme-toggle,
+.project-card, .activity-card, .objective-panel, .evidence-figure,
+.contact-card, .capability-panel {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.reveal { will-change: auto; }
+.reveal.is-visible { animation: none; filter: none; }
+.project-evidence-image, .activity-thumb img, .carousel-card .activity-thumb img {
+  transition: none !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
