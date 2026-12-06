@@ -359,10 +359,13 @@ function renderActivities(tasks) {
     observeReveals(container);
   };
 
-  search.addEventListener("input", update);
+  search.addEventListener("input", () => { page = 0; update(); });
+  previous?.addEventListener("click", () => { page = Math.max(0, page - 1); update(); });
+  next?.addEventListener("click", () => { page += 1; update(); });
   filters.forEach(button => {
     button.addEventListener("click", () => {
       activeFilter = button.dataset.filter;
+      page = 0;
       filters.forEach(item => {
         const active = item === button;
         item.classList.toggle("is-active", active);
