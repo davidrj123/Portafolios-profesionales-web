@@ -385,11 +385,20 @@ function initNavigation() {
   }));
 
   const themeButton = $(".theme-toggle");
-  themeButton.addEventListener("click", () => {
-    const light = document.body.classList.toggle("theme-light");
+  const savedTheme = localStorage.getItem("guillermo-portfolio-theme");
+  if (savedTheme === "light") document.body.classList.add("theme-light");
+  const syncThemeButton = () => {
+    const light = document.body.classList.contains("theme-light");
     themeButton.setAttribute("aria-label", light ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
     themeButton.title = light ? "Cambiar a tema oscuro" : "Cambiar a tema claro";
+    themeButton.querySelector("span").textContent = light ? "☾" : "◐";
     document.querySelector('meta[name="theme-color"]').content = light ? "#eef4f8" : "#080d18";
+  };
+  syncThemeButton();
+  themeButton.addEventListener("click", () => {
+    const light = document.body.classList.toggle("theme-light");
+    localStorage.setItem("guillermo-portfolio-theme", light ? "light" : "dark");
+    syncThemeButton();
   });
 
   const progress = $("[data-scroll-progress]");
@@ -420,6 +429,13 @@ function renderStats(portfolio) {
   $("[data-stat='technologies']").textContent = String(technologies.size).padStart(2, "0");
 }
 
+function hidePageLoader() {
+  const loader = $("[data-page-loader]");
+  if (!loader) return;
+  loader.classList.add("is-hidden");
+  window.setTimeout(() => loader.remove(), 650);
+}
+
 async function init() {
   initNavigation();
   try {
@@ -441,6 +457,8 @@ async function init() {
     console.error(error);
     $("[data-biography]").textContent = "No se pudo cargar el contenido. Abre el proyecto mediante un servidor local o desde GitHub Pages.";
     $("[data-result-count]").textContent = "CONTENIDO NO DISPONIBLE";
+  } finally {
+    window.requestAnimationFrame(() => window.setTimeout(hidePageLoader, 220));
   }
 }
 
