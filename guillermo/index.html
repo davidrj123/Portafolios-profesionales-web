@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/guillermo.css?v=89e1917">
-  <script type="module" src="js/guillermo.js?v=89e1917"></script>
+  <link rel="stylesheet" href="css/guillermo.css?v=staircase01">
+  <script type="module" src="js/guillermo.js?v=staircase01"></script>
 </head>
 <body>
   <div class="page-loader" data-page-loader role="status" aria-live="polite">
@@ -86,15 +86,15 @@
           <span class="objective-icon">↗</span>
           <div><span class="section-label">OBJETIVO DE APRENDIZAJE</span><p data-objectives></p></div>
         </div>
-        <div class="capabilities">
-          <div class="capability-group">
-            <h3>Habilidades en desarrollo</h3>
-            <div class="tag-list" data-skills></div>
-          </div>
-          <div class="capability-group">
-            <h3>Herramientas y tecnologías</h3>
-            <div class="tag-list tag-list--filled" data-technologies></div>
-          </div>
+        <div class="capabilities capabilities--visual">
+          <section class="capability-group capability-panel">
+            <div class="capability-heading"><span class="section-label">01 / COMPETENCIAS</span><h3>Habilidades en desarrollo</h3><p>Conocimientos aplicados durante las prácticas y proyectos del semestre.</p></div>
+            <div class="skill-card-grid" data-skills></div>
+          </section>
+          <section class="capability-group capability-panel capability-panel--tools">
+            <div class="capability-heading"><span class="section-label">02 / STACK DE TRABAJO</span><h3>Herramientas y tecnologías</h3><p>Recursos utilizados para construir, diseñar y organizar soluciones web.</p></div>
+            <div class="technology-card-grid" data-technologies></div>
+          </section>
         </div>
       </div>
     </section>
@@ -126,7 +126,12 @@
         <button class="filter-chip" type="button" data-filter="practice" aria-pressed="false">Prácticas</button>
         <button class="filter-chip" type="button" data-filter="investigation" aria-pressed="false">Investigaciones</button>
       </div>
-      <div class="activity-list" data-activity-list></div>
+      <div class="carousel-shell">
+        <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev aria-label="Actividades anteriores">←</button>
+        <div class="activity-list activity-carousel" data-activity-list aria-live="polite"></div>
+        <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next aria-label="Actividades siguientes">→</button>
+      </div>
+      <div class="carousel-footer"><span data-carousel-position>01 — 01</span><div class="carousel-progress"><span data-carousel-progress></span></div><span>DESLIZA PARA EXPLORAR</span></div>
       <div class="empty-results" data-empty-results hidden>
         <span>⌕</span><p>No se encontraron actividades con esos criterios.</p>
       </div>
@@ -137,7 +142,13 @@
         <div><span class="eyebrow">05 / RECORRIDO</span><h2>Una ruta de<br><em>aprendizaje continuo.</em></h2></div>
         <p>Las fechas confirmadas se distinguen de las referencias cronológicas usadas cuando no se dispone de una fecha propia verificable.</p>
       </div>
-      <ol class="timeline-list" data-timeline></ol>
+      <div class="semester-overview" data-semester-overview>
+        <article><span>ENTREGAS REGISTRADAS</span><strong data-semester-tasks>00</strong><small>actividades académicas</small></article>
+        <article><span>PROYECTOS DESARROLLADOS</span><strong data-semester-projects>00</strong><small>proyectos documentados</small></article>
+        <article><span>TECNOLOGÍAS APLICADAS</span><strong data-semester-tech>00</strong><small>herramientas y conceptos</small></article>
+        <article><span>TRABAJO COLABORATIVO</span><strong data-semester-team>00</strong><small>entrega en equipo</small></article>
+      </div>
+      <ol class="timeline-list timeline-staircase" data-timeline></ol>
     </section>
 
     <section class="closing-section">

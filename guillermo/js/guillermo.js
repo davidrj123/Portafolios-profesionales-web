@@ -133,17 +133,60 @@ function openDetails(work, kind) {
   else dialog.setAttribute("open", "");
 }
 
-function renderTags(selector, items, fallback) {
+const skillVisuals = [
+  { match: /html|estructura|formulario/i, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", label: "ESTRUCTURA" },
+  { match: /css|maquetacion|estilos/i, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg", label: "DISEÑO VISUAL" },
+  { match: /bootstrap|interfaz/i, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg", label: "INTERFACES" },
+  { match: /javascript|dom|eventos/i, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", label: "INTERACTIVIDAD" },
+  { match: /investigacion|tecnologias|servicios/i, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg", label: "ANÁLISIS" },
+  { match: /git|github|colaborativo/i, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg", label: "COLABORACIÓN" }
+];
+const technologyIcons = {
+  HTML5:"html5", CSS3:"css3", JavaScript:"javascript", Bootstrap:"bootstrap",
+  Git:"git", GitHub:"github", React:"react", Vue:"vuejs", TypeScript:"typescript",
+  Angular:"angular", jQuery:"jquery", Elm:"elm", Swift:"swift", DOM:"javascript",
+  Web:"html5", DHCP:"linux", VPN:"linux", Proxy:"linux", FTP:"linux", HPC:"linux",
+  Groupware:"github", "Bases de datos":"mysql", Squid:"linux", Linux:"linux",
+  ACL:"linux", Firewall:"linux", Redes:"linux"
+};
+const deviconUrl = name => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-original.svg`;
+function renderVisualCards(selector, items, kind, fallback) {
   const container = $(selector);
   container.replaceChildren();
   const values = Array.isArray(items) ? items.filter(Boolean) : [];
-  if (!values.length && fallback) {
-    const paragraph = document.createElement("p");
-    paragraph.textContent = fallback;
-    container.append(paragraph);
+  if (!values.length) {
+    const note = document.createElement("p");
+    note.textContent = fallback;
+    container.append(note);
     return;
   }
-  values.forEach(value => container.append(makeTag(value)));
+  values.forEach((value, index) => {
+    const card = document.createElement("article");
+    card.className = kind === "skill" ? "skill-visual-card" : "technology-visual-card";
+    const icon = document.createElement("img");
+    const visual = kind === "skill"
+      ? skillVisuals.find(item => item.match.test(value)) || skillVisuals[4]
+      : null;
+    const iconName = technologyIcons[value] || "code";
+    icon.src = visual?.icon || deviconUrl(iconName);
+    icon.alt = "";
+    icon.loading = "lazy";
+    icon.decoding = "async";
+    icon.onerror = () => {
+      icon.onerror = null;
+      icon.src = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/devicon/devicon-original.svg";
+    };
+    const number = document.createElement("span");
+    number.className = "visual-card-index";
+    number.textContent = String(index + 1).padStart(2, "0");
+    const label = document.createElement("span");
+    label.className = "visual-card-label";
+    label.textContent = kind === "skill" ? visual?.label || "COMPETENCIA" : "TECNOLOGÍA";
+    const title = document.createElement("h4");
+    title.textContent = value;
+    card.append(number, icon, label, title);
+    container.append(card);
+  });
 }
 
 function renderProjects(projects) {
@@ -212,12 +255,18 @@ function matchesFilter(work, filter) {
 
 function renderActivities(tasks) {
   const container = $("[data-activity-list]");
+  const previous = $("[data-carousel-prev]");
+  const next = $("[data-carousel-next]");
+  const position = $("[data-carousel-position]");
+  const progress = $("[data-carousel-progress]");
   const empty = $("[data-empty-results]");
   const search = $("[data-search]");
   const count = $("[data-result-count]");
   const filters = [...document.querySelectorAll("[data-filter]")];
   const allWorks = tasks.map(work => ({ ...work, kind: "task" }));
   let activeFilter = "all";
+  let page = 0;
+  const pageSize = window.matchMedia("(max-width: 760px)").matches ? 1 : 3;
 
   const update = () => {
     const query = normalize(search.value);
@@ -232,10 +281,17 @@ function renderActivities(tasks) {
     container.replaceChildren();
     empty.hidden = visible.length > 0;
     count.textContent = `${visible.length} ${visible.length === 1 ? "ACTIVIDAD" : "ACTIVIDADES"}`;
+    const pages = Math.max(1, Math.ceil(visible.length / pageSize));
+    page = Math.min(page, pages - 1);
+    const pageItems = visible.slice(page * pageSize, page * pageSize + pageSize);
+    if (position) position.textContent = `${String(page + 1).padStart(2, "0")} — ${String(pages).padStart(2, "0")}`;
+    if (progress) progress.style.width = `${((page + 1) / pages) * 100}%`;
+    if (previous) previous.disabled = page === 0 || visible.length === 0;
+    if (next) next.disabled = page >= pages - 1 || visible.length === 0;
 
-    visible.forEach((work, index) => {
+    pageItems.forEach((work, index) => {
       const card = document.createElement("article");
-      card.className = "activity-card";
+      card.className = "activity-card carousel-card";
 
       const number = document.createElement("span");
       number.className = "activity-index";
@@ -325,9 +381,14 @@ function renderTimeline(tasks, projects) {
     .sort((a, b) => a.date.localeCompare(b.date));
 
   container.replaceChildren();
-  dated.forEach(work => {
+  const technologies = new Set([...tasks, ...projects].flatMap(work => work.technologies || []));
+  $("[data-semester-tasks]").textContent = String(tasks.length).padStart(2, "0");
+  $("[data-semester-projects]").textContent = String(projects.length).padStart(2, "0");
+  $("[data-semester-tech]").textContent = String(technologies.size).padStart(2, "0");
+  $("[data-semester-team]").textContent = String(tasks.filter(task => task.type === "grupal").length).padStart(2, "0");
+  dated.forEach((work, index) => {
     const item = document.createElement("li");
-    item.className = "timeline-item reveal";
+    item.className = `timeline-item timeline-step timeline-step--${index % 4} reveal`;
 
     const date = document.createElement("time");
     date.className = "timeline-date";
@@ -437,8 +498,8 @@ async function init() {
     const profile = portfolio.profile || {};
     if (profile.biography) $("[data-biography]").textContent = profile.biography;
     if (profile.objectives) $("[data-objectives]").textContent = profile.objectives;
-    renderTags("[data-skills]", profile.skills, "Las habilidades se incorporarán a medida que se documenten nuevas prácticas.");
-    renderTags("[data-technologies]", profile.technologies, "Tecnologías por registrar.");
+    renderVisualCards("[data-skills]", profile.skills, "skill", "Habilidades por documentar.");
+    renderVisualCards("[data-technologies]", profile.technologies, "technology", "Tecnologías por registrar.");
     renderStats(portfolio);
     renderProjects(portfolio.projects || []);
     renderActivities(portfolio.tasks || []);
