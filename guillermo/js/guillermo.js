@@ -1,5 +1,5 @@
 
-const DATA_URL = "../data/guillermo/portfolio.json?v=89e1917";
+const DATA_URL = "../data/guillermo/portfolio.json?v=personal-v3";
 
 const normalize = value => String(value ?? "")
   .normalize("NFD")
@@ -93,6 +93,7 @@ function openDetails(work, kind) {
     image.src = `../${work.image}`;
     image.alt = work.imageAlt || `Evidencia visual de ${work.title}`;
     image.loading = "lazy";
+    image.decoding = "async";
     const caption = document.createElement("figcaption");
     caption.textContent = "Recurso visual extraído de los archivos originales del proyecto.";
     figure.append(image, caption);
@@ -189,6 +190,39 @@ function renderVisualCards(selector, items, kind, fallback) {
   });
 }
 
+
+function renderToolUsage(portfolio) {
+  const container = $("[data-tool-usage]");
+  if (!container) return;
+  const works = [...(portfolio.tasks || []), ...(portfolio.projects || [])];
+  const tools = portfolio.profile?.technologies || [];
+  container.replaceChildren();
+  tools.forEach((tool, index) => {
+    const count = works.filter(work => (work.technologies || []).some(value =>
+      normalize(value) === normalize(tool)
+    )).length;
+    const percentage = works.length ? Math.round(count / works.length * 100) : 0;
+    const item = document.createElement("article");
+    item.className = "tool-usage-item reveal";
+    item.style.setProperty("--usage-delay", `${index * 75}ms`);
+    const ring = document.createElement("div");
+    ring.className = "usage-ring";
+    ring.style.setProperty("--usage", `${percentage * 3.6}deg`);
+    ring.setAttribute("role", "img");
+    ring.setAttribute("aria-label", `${tool}: presente en ${percentage}% de los trabajos documentados`);
+    const value = document.createElement("strong");
+    value.textContent = `${percentage}%`;
+    ring.append(value);
+    const label = document.createElement("h4");
+    label.textContent = tool;
+    const detail = document.createElement("span");
+    detail.textContent = `${count} de ${works.length} trabajos`;
+    item.append(ring, label, detail);
+    container.append(item);
+  });
+  observeReveals(container);
+}
+
 function renderProjects(projects) {
   const container = $("[data-project-list]");
   container.replaceChildren();
@@ -233,7 +267,7 @@ function renderProjects(projects) {
     const open = document.createElement("button");
     open.type = "button";
     open.className = "project-open";
-    open.append(document.createTextNode("Explorar proyecto"));
+    open.append(document.createTextNode("Ver mi proyecto"));
     const arrow = document.createElement("span");
     arrow.textContent = "↗";
     open.append(arrow);
@@ -255,8 +289,6 @@ function matchesFilter(work, filter) {
 
 function renderActivities(tasks) {
   const container = $("[data-activity-list]");
-  const previous = $("[data-carousel-prev]");
-  const next = $("[data-carousel-next]");
   const position = $("[data-carousel-position]");
   const progress = $("[data-carousel-progress]");
   const empty = $("[data-empty-results]");
@@ -265,12 +297,33 @@ function renderActivities(tasks) {
   const filters = [...document.querySelectorAll("[data-filter]")];
   const allWorks = tasks.map(work => ({ ...work, kind: "task" }));
   let activeFilter = "all";
-  let page = 0;
-  const pageSize = window.matchMedia("(max-width: 760px)").matches ? 1 : 3;
+  let visibleWorks = [];
+
+  let scrollSyncFrame = 0;
+  let cachedItemStep = 0;
+  const syncScrollState = () => {
+    if (scrollSyncFrame) return;
+    scrollSyncFrame = requestAnimationFrame(() => {
+      scrollSyncFrame = 0;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const ratio = maxScroll ? container.scrollLeft / maxScroll : 0;
+    const itemStep = cachedItemStep || container.clientWidth;
+    const activeIndex = Math.min(
+      visibleWorks.length,
+      Math.max(1, Math.floor(container.scrollLeft / Math.max(1, itemStep)) + 1)
+    );
+    if (position) position.textContent = visibleWorks.length
+      ? `${String(activeIndex).padStart(2, "0")} / ${String(visibleWorks.length).padStart(2, "0")}`
+      : "00 / 00";
+    if (progress) progress.style.width = visibleWorks.length
+      ? `${Math.max(4, ratio * 100)}%`
+      : "0%";
+    });
+  };
 
   const update = () => {
     const query = normalize(search.value);
-    const visible = allWorks.filter(work => {
+    visibleWorks = allWorks.filter(work => {
       const text = normalize([
         work.title, work.description, work.fullDescription, work.category,
         work.activityType, ...(work.technologies || [])
@@ -279,17 +332,10 @@ function renderActivities(tasks) {
     });
 
     container.replaceChildren();
-    empty.hidden = visible.length > 0;
-    count.textContent = `${visible.length} ${visible.length === 1 ? "ACTIVIDAD" : "ACTIVIDADES"}`;
-    const pages = Math.max(1, Math.ceil(visible.length / pageSize));
-    page = Math.min(page, pages - 1);
-    const pageItems = visible.slice(page * pageSize, page * pageSize + pageSize);
-    if (position) position.textContent = `${String(page + 1).padStart(2, "0")} — ${String(pages).padStart(2, "0")}`;
-    if (progress) progress.style.width = `${((page + 1) / pages) * 100}%`;
-    if (previous) previous.disabled = page === 0 || visible.length === 0;
-    if (next) next.disabled = page >= pages - 1 || visible.length === 0;
+    empty.hidden = visibleWorks.length > 0;
+    count.textContent = `${visibleWorks.length} ${visibleWorks.length === 1 ? "ACTIVIDAD" : "ACTIVIDADES"}`;
 
-    pageItems.forEach((work, index) => {
+    visibleWorks.forEach((work, index) => {
       const card = document.createElement("article");
       card.className = "activity-card carousel-card";
 
@@ -305,6 +351,7 @@ function renderActivities(tasks) {
         image.src = evidenceImage.src;
         image.alt = evidenceImage.alt || `Evidencia de ${work.title}`;
         image.loading = "lazy";
+        image.decoding = "async";
         evidence.append(image);
       } else {
         evidence.classList.add("activity-thumb--empty");
@@ -313,14 +360,11 @@ function renderActivities(tasks) {
 
       const info = document.createElement("div");
       info.className = "activity-info";
-
       const category = document.createElement("span");
       category.className = "project-category";
       category.textContent = work.category || "Actividad académica";
-
       const title = document.createElement("h3");
       title.textContent = work.title;
-
       const description = document.createElement("p");
       description.textContent = work.description || "";
 
@@ -329,43 +373,53 @@ function renderActivities(tasks) {
       const formattedDate = work.date ? new Date(`${work.date}T12:00:00`).toLocaleDateString("es-BO", {
         day: "2-digit", month: "short", year: "numeric"
       }) : null;
-      const metaValues = [
+      [
         work.type === "grupal" ? "Colaborativa" : "Individual",
         work.activityType,
         formattedDate,
         work.dateStatus === "referencia" ? "Fecha de referencia" :
           work.dateStatus === "confirmada" ? "Fecha confirmada" : null,
         evidenceImage ? "Evidencia disponible" : "Evidencia pendiente"
-      ].filter(Boolean);
-      metaValues.forEach(value => {
+      ].filter(Boolean).forEach(value => {
         const item = document.createElement("span");
         item.textContent = value;
         meta.append(item);
       });
 
       info.append(category, title, description, meta);
-
       const open = document.createElement("button");
       open.type = "button";
       open.className = "activity-open";
       open.setAttribute("aria-label", `Ver evidencia y detalles de ${work.title}`);
       open.textContent = "↗";
       open.addEventListener("click", () => openDetails(work, "task"));
-
       card.append(number, evidence, info, open);
       container.append(card);
     });
 
+    container.scrollTo({ left: 0, behavior: "instant" });
+    const firstCard = container.querySelector(".carousel-card");
+    const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
+    cachedItemStep = firstCard ? firstCard.getBoundingClientRect().width + gap : container.clientWidth;
+    syncScrollState();
     observeReveals(container);
   };
 
-  search.addEventListener("input", () => { page = 0; update(); });
-  previous?.addEventListener("click", () => { page = Math.max(0, page - 1); update(); });
-  next?.addEventListener("click", () => { page += 1; update(); });
+  let searchDebounce;
+  search.addEventListener("input", () => {
+    window.clearTimeout(searchDebounce);
+    searchDebounce = window.setTimeout(update, 110);
+  });
+  container.addEventListener("scroll", syncScrollState, { passive: true });
+  container.addEventListener("wheel", event => {
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && container.scrollWidth > container.clientWidth) {
+      event.preventDefault();
+      container.scrollBy({ left: event.deltaY, behavior: "auto" });
+    }
+  }, { passive: false });
   filters.forEach(button => {
     button.addEventListener("click", () => {
       activeFilter = button.dataset.filter;
-      page = 0;
       filters.forEach(item => {
         const active = item === button;
         item.classList.toggle("is-active", active);
@@ -376,22 +430,29 @@ function renderActivities(tasks) {
   });
   update();
 }
-
 function renderTimeline(tasks, projects) {
   const container = $("[data-timeline]");
   const dated = [...tasks, ...projects]
     .filter(work => /^\d{4}-\d{2}-\d{2}$/.test(work.date || ""))
     .sort((a, b) => a.date.localeCompare(b.date));
 
+  const columns = window.matchMedia('(max-width: 680px)').matches ? 1 : window.matchMedia('(max-width: 1000px)').matches ? 2 : 3;
   container.replaceChildren();
-  const technologies = new Set([...tasks, ...projects].flatMap(work => work.technologies || []));
-  $("[data-semester-tasks]").textContent = String(tasks.length).padStart(2, "0");
-  $("[data-semester-projects]").textContent = String(projects.length).padStart(2, "0");
-  $("[data-semester-tech]").textContent = String(technologies.size).padStart(2, "0");
-  $("[data-semester-team]").textContent = String(tasks.filter(task => task.type === "grupal").length).padStart(2, "0");
+  container.style.setProperty("--timeline-columns", String(columns));
   dated.forEach((work, index) => {
     const item = document.createElement("li");
+    const row = Math.floor(index / columns);
+    const positionInRow = index % columns;
+    const reverse = row % 2 === 1;
+    const column = reverse ? columns - positionInRow : positionInRow + 1;
+    const isRowEnd = positionInRow === columns - 1;
     item.className = `timeline-item timeline-step timeline-step--${index % 4} reveal`;
+    item.style.gridColumn = String(column);
+    item.style.gridRow = String(row + 1);
+    item.dataset.step = String(index + 1).padStart(2, "0");
+    item.dataset.pathArrow = isRowEnd ? (row < Math.ceil(dated.length / columns) - 1 ? "↓" : "FIN") : (reverse ? "←" : "→");
+    if (isRowEnd) item.dataset.turnSide = reverse ? "left" : "right";
+    item.style.setProperty("--step-index", String(index));
 
     const date = document.createElement("time");
     date.className = "timeline-date";
@@ -404,6 +465,7 @@ function renderTimeline(tasks, projects) {
       : formattedDate;
 
     const body = document.createElement("div");
+    body.className = "timeline-step-content";
     const title = document.createElement("h3");
     title.textContent = work.title;
     const description = document.createElement("p");
@@ -414,7 +476,13 @@ function renderTimeline(tasks, projects) {
   });
   observeReveals(container);
 }
-
+let timelineResizeFrame = 0;
+window.addEventListener("resize", () => {
+  window.cancelAnimationFrame(timelineResizeFrame);
+  timelineResizeFrame = window.requestAnimationFrame(() => {
+    if (window.__portfolioTimelineData) renderTimeline(window.__portfolioTimelineData.tasks, window.__portfolioTimelineData.projects);
+  });
+}, { passive: true });
 let revealObserver;
 function observeReveals(scope = document) {
   const elements = scope.querySelectorAll(".reveal:not(.is-visible)");
@@ -434,6 +502,7 @@ function observeReveals(scope = document) {
   }
   elements.forEach(element => revealObserver.observe(element));
 }
+
 
 function initNavigation() {
   const themeButton = $(".theme-toggle");
@@ -478,10 +547,34 @@ function renderStats(portfolio) {
   const technologies = new Set(
     [...tasks, ...projects].flatMap(work => work.technologies || [])
   );
-  $("[data-stat='tasks']").textContent = String(tasks.length).padStart(2, "0");
-  $("[data-stat='projects']").textContent = String(projects.length).padStart(2, "0");
-  $("[data-stat='group']").textContent = String(tasks.filter(task => task.type === "grupal").length).padStart(2, "0");
-  $("[data-stat='technologies']").textContent = String(technologies.size).padStart(2, "0");
+  const metrics = {
+    tasks: tasks.length,
+    projects: projects.length,
+    group: tasks.filter(task => task.type === "grupal").length,
+    technologies: technologies.size
+  };
+  const animateMetric = (element, target) => {
+    element.dataset.target = String(target);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || target === 0) {
+      element.textContent = String(target).padStart(2, "0");
+      return;
+    }
+    const duration = 1150;
+    const start = performance.now();
+    const tick = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      element.textContent = String(Math.round(target * eased)).padStart(2, "0");
+      if (progress < 1) requestAnimationFrame(tick);
+      else element.closest(".stat")?.classList.add("is-counting");
+    };
+    requestAnimationFrame(tick);
+  };
+  Object.entries(metrics).forEach(([key, value]) => {
+    const element = $(`[data-stat='${key}']`);
+    if (element) animateMetric(element, value);
+  });
 }
 
 function hidePageLoader() {
@@ -493,6 +586,7 @@ function hidePageLoader() {
 
 async function init() {
   initNavigation();
+  // Se elimina el listener global de scroll: no había ningún indicador visible que lo necesitara.
   try {
     const response = await fetch(DATA_URL);
     if (!response.ok) throw new Error("No se pudo cargar el contenido del portafolio.");
@@ -503,10 +597,12 @@ async function init() {
     if (profile.objectives) $("[data-objectives]").textContent = profile.objectives;
     renderVisualCards("[data-skills]", profile.skills, "skill", "Habilidades por documentar.");
     renderVisualCards("[data-technologies]", profile.technologies, "technology", "Tecnologías por registrar.");
+    renderToolUsage(portfolio);
     renderStats(portfolio);
     renderProjects(portfolio.projects || []);
     renderActivities(portfolio.tasks || []);
-    renderTimeline(portfolio.tasks || [], portfolio.projects || []);
+    window.__portfolioTimelineData = { tasks: portfolio.tasks || [], projects: portfolio.projects || [] };
+    renderTimeline(window.__portfolioTimelineData.tasks, window.__portfolioTimelineData.projects);
     observeReveals();
   } catch (error) {
     console.error(error);
