@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Portafolio académico de Guillermo David Rojas Jimenez — Programación Web I.">
+  <title>Guillermo Rojas — Portafolio académico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/guillermo.css">
+  <script type="module" src="js/guillermo.js"></script>
+</head>
+<body>
+  <div class="page-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Volver a Academic Showcase">
+      <span class="brand-symbol">G<span>/</span></span>
+      <span class="brand-copy">ACADEMIC<br>SHOWCASE</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="site-navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
+      <a href="#perfil">Perfil</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#recorrido">Recorrido</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-index">STUDENT / 01</span>
+      <button class="theme-toggle" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> SEGUNDO SEMESTRE <span class="eyebrow-dot">/</span> PROGRAMACIÓN WEB I</p>
+        <p class="hero-kicker">PORTAFOLIO ACADÉMICO <span>2026</span></p>
+        <h1>Guillermo<br><em>Rojas.</em></h1>
+        <p class="hero-fullname">GUILLERMO DAVID ROJAS JIMENEZ</p>
+        <p class="hero-description" data-hero-description>Un recorrido por prácticas, investigaciones y proyectos desarrollados durante el semestre.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#proyectos">Explorar trabajos <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#perfil">Conocer el perfil <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-label="Identidad visual azul del portafolio">
+        <div class="art-orbit art-orbit--outer"></div>
+        <div class="art-orbit art-orbit--inner"></div>
+        <div class="art-core"><span>G</span></div>
+        <span class="art-number">01</span>
+        <span class="art-caption">BLUE<br>IDENTITY</span>
+        <span class="art-coordinate">16°30' S / 68°09' W</span>
+      </div>
+      <div class="hero-bottom">
+        <span>INGENIERÍA DE SISTEMAS INFORMÁTICOS</span>
+        <a href="#perfil" aria-label="Desplazarse hacia el perfil">SCROLL TO EXPLORE <span>↓</span></a>
+        <span>ACADEMIC SHOWCASE <b>© 2026</b></span>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-label="Resumen del portafolio">
+      <div class="stats-intro"><span class="eyebrow">01 / EN CIFRAS</span><p>Un semestre de exploración, práctica y construcción.</p></div>
+      <div class="stats-grid">
+        <article class="stat"><strong data-stat="tasks">00</strong><span>Actividades</span></article>
+        <article class="stat"><strong data-stat="projects">00</strong><span>Proyectos</span></article>
+        <article class="stat"><strong data-stat="group">00</strong><span>Colaboraciones</span></article>
+        <article class="stat"><strong data-stat="technologies">00</strong><span>Tecnologías</span></article>
+      </div>
+    </section>
+
+    <section class="section profile-section" id="perfil">
+      <div class="section-aside reveal">
+        <span class="eyebrow">02 / PERFIL ACADÉMICO</span>
+        <span class="section-index">01—02</span>
+        <div class="aside-rule"></div>
+        <span class="aside-note">APRENDER<br>PARA CONSTRUIR</span>
+      </div>
+      <div class="profile-content reveal">
+        <p class="section-label">SOBRE EL ESTUDIANTE</p>
+        <h2>Curiosidad que<br>se convierte en <em>código.</em></h2>
+        <p class="profile-biography" data-biography></p>
+        <div class="objective-panel">
+          <span class="objective-icon">↗</span>
+          <div><span class="section-label">OBJETIVO DE APRENDIZAJE</span><p data-objectives></p></div>
+        </div>
+        <div class="capabilities">
+          <div class="capability-group">
+            <h3>Habilidades en desarrollo</h3>
+            <div class="tag-list" data-skills></div>
+          </div>
+          <div class="capability-group">
+            <h3>Herramientas y tecnologías</h3>
+            <div class="tag-list tag-list--filled" data-technologies></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="proyectos">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">03 / SELECCIÓN DE PROYECTOS</span><h2>Ideas llevadas<br><em>a la interfaz.</em></h2></div>
+        <p>Una selección de desarrollos prácticos donde se aplican estructura, diseño visual e interacción web.</p>
+      </div>
+      <div class="project-grid" data-project-list></div>
+    </section>
+
+    <section class="section activities-section" id="actividades">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">04 / REGISTRO ACADÉMICO</span><h2>El proceso detrás<br><em>de cada entrega.</em></h2></div>
+        <p>Prácticas, investigaciones y actividades organizadas para consultar su propósito, conceptos y aprendizajes.</p>
+      </div>
+      <div class="activity-toolbar reveal">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" placeholder="Buscar actividad, tema o tecnología..." data-search aria-label="Buscar actividades">
+        </label>
+        <span class="result-count" data-result-count>0 ACTIVIDADES</span>
+      </div>
+      <div class="filter-list reveal" role="group" aria-label="Filtrar actividades">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+        <button class="filter-chip" type="button" data-filter="individual" aria-pressed="false">Individuales</button>
+        <button class="filter-chip" type="button" data-filter="grupal" aria-pressed="false">Colaborativas</button>
+        <button class="filter-chip" type="button" data-filter="practice" aria-pressed="false">Prácticas</button>
+        <button class="filter-chip" type="button" data-filter="investigation" aria-pressed="false">Investigaciones</button>
+      </div>
+      <div class="activity-list" data-activity-list></div>
+      <div class="empty-results" data-empty-results hidden>
+        <span>⌕</span><p>No se encontraron actividades con esos criterios.</p>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="recorrido">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">05 / RECORRIDO</span><h2>Una ruta de<br><em>aprendizaje continuo.</em></h2></div>
+        <p>Las fechas se muestran únicamente cuando están registradas en la documentación de la actividad.</p>
+      </div>
+      <ol class="timeline-list" data-timeline></ol>
+    </section>
+
+    <section class="closing-section">
+      <span class="closing-orbit" aria-hidden="true"></span>
+      <span class="eyebrow">ACADEMIC SHOWCASE / 2026</span>
+      <h2>El siguiente paso<br>también <em>se construye.</em></h2>
+      <a class="button button-primary" href="../index.html">Volver a Academic Showcase <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#inicio"><span class="brand-symbol">G<span>/</span></span><span class="brand-copy">GUILLERMO<br>ROJAS</span></a>
+    <span>INGENIERÍA DE SISTEMAS INFORMÁTICOS · SEGUNDO SEMESTRE</span>
+    <a href="#inicio">VOLVER ARRIBA ↑</a>
+  </footer>
+
+  <dialog class="detail-dialog" data-detail-dialog aria-labelledby="detail-title">
+    <button class="dialog-close" type="button" data-dialog-close aria-label="Cerrar detalles">×</button>
+    <div class="dialog-content" data-dialog-content></div>
+  </dialog>
+</body>
+</html>

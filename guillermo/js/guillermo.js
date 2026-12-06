@@ -1,0 +1,364 @@
+
+const DATA_URL = "../data/guillermo/portfolio.json";
+
+const normalize = value => String(value ?? "")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .trim();
+
+const $ = (selector, scope = document) => scope.querySelector(selector);
+
+function makeTag(label) {
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = label;
+  return tag;
+}
+
+function makeSection(title, value, isList = false) {
+  if (!value || (Array.isArray(value) && !value.length)) return null;
+  const section = document.createElement("section");
+  section.className = "dialog-section";
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+  section.append(heading);
+
+  if (isList && Array.isArray(value)) {
+    const tags = document.createElement("div");
+    tags.className = "dialog-tags";
+    value.forEach(item => tags.append(makeTag(item)));
+    section.append(tags);
+  } else {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = value;
+    section.append(paragraph);
+  }
+  return section;
+}
+
+function openDetails(work, kind) {
+  const dialog = $("[data-detail-dialog]");
+  const content = $("[data-dialog-content]");
+  content.replaceChildren();
+
+  const category = document.createElement("span");
+  category.className = "dialog-category";
+  category.textContent = work.category || (kind === "project" ? "Proyecto académico" : "Actividad académica");
+
+  const title = document.createElement("h2");
+  title.id = "detail-title";
+  title.textContent = work.title;
+
+  content.append(category, title);
+  const description = makeSection("Descripción", work.fullDescription || work.description);
+  if (description) content.append(description);
+
+  const metadata = [];
+  if (work.subject) metadata.push(work.subject);
+  if (work.date) metadata.push(new Date(`${work.date}T12:00:00`).toLocaleDateString("es-BO", {
+    day: "2-digit", month: "long", year: "numeric"
+  }));
+  if (kind === "project") metadata.push("Proyecto");
+  else if (work.type === "grupal") metadata.push("Trabajo colaborativo");
+  else if (work.type === "individual") metadata.push("Trabajo individual");
+  if (work.activityType) metadata.push(work.activityType);
+
+  if (metadata.length) {
+    const meta = makeSection("Ficha", metadata.join(" · "));
+    if (meta) content.append(meta);
+  }
+
+  const technologies = makeSection("Tecnologías y conceptos", work.technologies, true);
+  const learnings = makeSection("Aprendizajes", work.learnings);
+  const reflection = makeSection("Reflexión", work.reflection);
+  [technologies, learnings, reflection].filter(Boolean).forEach(section => content.append(section));
+
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+}
+
+function renderTags(selector, items, fallback) {
+  const container = $(selector);
+  container.replaceChildren();
+  const values = Array.isArray(items) ? items.filter(Boolean) : [];
+  if (!values.length && fallback) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = fallback;
+    container.append(paragraph);
+    return;
+  }
+  values.forEach(value => container.append(makeTag(value)));
+}
+
+function renderProjects(projects) {
+  const container = $("[data-project-list]");
+  container.replaceChildren();
+
+  projects.forEach((project, index) => {
+    const card = document.createElement("article");
+    card.className = "project-card reveal";
+
+    const visual = document.createElement("div");
+    visual.className = "project-visual";
+    const number = document.createElement("span");
+    number.className = "project-number";
+    number.textContent = `PROJECT / ${String(index + 1).padStart(2, "0")}`;
+    const monogram = document.createElement("span");
+    monogram.textContent = project.title.includes("Blue Lock") ? "BL" :
+      project.title.includes("Sonora") ? "S." : "BN";
+    visual.append(number, monogram);
+
+    const category = document.createElement("span");
+    category.className = "project-category";
+    category.textContent = project.category || "Proyecto académico";
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const description = document.createElement("p");
+    description.textContent = project.description || "";
+
+    const tags = document.createElement("div");
+    tags.className = "tag-list";
+    (project.technologies || []).forEach(item => tags.append(makeTag(item)));
+
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "project-open";
+    open.append(document.createTextNode("Explorar proyecto"));
+    const arrow = document.createElement("span");
+    arrow.textContent = "↗";
+    open.append(arrow);
+    open.addEventListener("click", () => openDetails(project, "project"));
+
+    card.append(visual, category, title, description, tags, open);
+    container.append(card);
+  });
+}
+
+function matchesFilter(work, kind, filter) {
+  if (filter === "all") return true;
+  if (filter === "project") return kind === "project";
+  if (filter === "individual") return kind === "task" && work.type === "individual";
+  if (filter === "grupal") return kind === "task" && work.type === "grupal";
+  if (filter === "practice") return normalize(work.activityType).includes("practica");
+  if (filter === "investigation") return normalize(work.activityType).includes("investigacion");
+  return true;
+}
+
+function renderActivities(tasks, projects) {
+  const container = $("[data-activity-list]");
+  const empty = $("[data-empty-results]");
+  const search = $("[data-search]");
+  const count = $("[data-result-count]");
+  const filters = [...document.querySelectorAll("[data-filter]")];
+  const allWorks = [
+    ...tasks.map(work => ({ ...work, kind: "task" })),
+    ...projects.map(work => ({ ...work, kind: "project" }))
+  ];
+  let activeFilter = "all";
+
+  const update = () => {
+    const query = normalize(search.value);
+    const visible = allWorks.filter(work => {
+      const text = normalize([
+        work.title, work.description, work.fullDescription, work.category,
+        work.activityType, ...(work.technologies || [])
+      ].join(" "));
+      return matchesFilter(work, work.kind, activeFilter) && (!query || text.includes(query));
+    });
+
+    container.replaceChildren();
+    empty.hidden = visible.length > 0;
+    count.textContent = `${visible.length} ${visible.length === 1 ? "RESULTADO" : "RESULTADOS"}`;
+
+    visible.forEach((work, index) => {
+      const card = document.createElement("article");
+      card.className = "activity-card";
+
+      const number = document.createElement("span");
+      number.className = "activity-index";
+      number.textContent = String(index + 1).padStart(2, "0");
+
+      const info = document.createElement("div");
+      info.className = "activity-info";
+
+      const category = document.createElement("span");
+      category.className = "project-category";
+      category.textContent = work.category || "Actividad académica";
+
+      const title = document.createElement("h3");
+      title.textContent = work.title;
+
+      const description = document.createElement("p");
+      description.textContent = work.description || "";
+
+      const meta = document.createElement("div");
+      meta.className = "activity-meta";
+      const metaValues = [
+        work.kind === "project" ? "Proyecto" : work.type === "grupal" ? "Colaborativa" : "Individual",
+        work.activityType,
+        work.date
+      ].filter(Boolean);
+      metaValues.forEach(value => {
+        const item = document.createElement("span");
+        item.textContent = value;
+        meta.append(item);
+      });
+
+      info.append(category, title, description, meta);
+
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "activity-open";
+      open.setAttribute("aria-label", `Ver detalles de ${work.title}`);
+      open.textContent = "↗";
+      open.addEventListener("click", () => openDetails(work, work.kind));
+
+      card.append(number, info, open);
+      container.append(card);
+    });
+
+    observeReveals(container);
+  };
+
+  search.addEventListener("input", update);
+  filters.forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      filters.forEach(item => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      update();
+    });
+  });
+  update();
+}
+
+function renderTimeline(tasks, projects) {
+  const container = $("[data-timeline]");
+  const dated = [...tasks, ...projects]
+    .filter(work => /^\d{4}-\d{2}-\d{2}$/.test(work.date || ""))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  container.replaceChildren();
+  dated.forEach(work => {
+    const item = document.createElement("li");
+    item.className = "timeline-item reveal";
+
+    const date = document.createElement("time");
+    date.className = "timeline-date";
+    date.dateTime = work.date;
+    date.textContent = new Date(`${work.date}T12:00:00`).toLocaleDateString("es-BO", {
+      day: "2-digit", month: "long", year: "numeric"
+    });
+
+    const body = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = work.title;
+    const description = document.createElement("p");
+    description.textContent = work.description || "";
+    body.append(title, description);
+    item.append(date, body);
+    container.append(item);
+  });
+  observeReveals(container);
+}
+
+let revealObserver;
+function observeReveals(scope = document) {
+  const elements = scope.querySelectorAll(".reveal:not(.is-visible)");
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach(element => element.classList.add("is-visible"));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  }
+  elements.forEach(element => revealObserver.observe(element));
+}
+
+function initNavigation() {
+  const toggle = $(".menu-toggle");
+  const nav = $(".site-nav");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  }));
+
+  const themeButton = $(".theme-toggle");
+  themeButton.addEventListener("click", () => {
+    const light = document.body.classList.toggle("theme-light");
+    themeButton.setAttribute("aria-label", light ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+    themeButton.title = light ? "Cambiar a tema oscuro" : "Cambiar a tema claro";
+    document.querySelector('meta[name="theme-color"]').content = light ? "#eef4f8" : "#080d18";
+  });
+
+  const progress = $("[data-scroll-progress]");
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = scrollable > 0 ? window.scrollY / scrollable * 100 : 0;
+    progress.style.width = `${Math.min(100, Math.max(0, amount))}%`;
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  const dialog = $("[data-detail-dialog]");
+  $("[data-dialog-close]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+function renderStats(portfolio) {
+  const tasks = portfolio.tasks || [];
+  const projects = portfolio.projects || [];
+  const technologies = new Set(
+    [...tasks, ...projects].flatMap(work => work.technologies || [])
+  );
+  $("[data-stat='tasks']").textContent = String(tasks.length).padStart(2, "0");
+  $("[data-stat='projects']").textContent = String(projects.length).padStart(2, "0");
+  $("[data-stat='group']").textContent = String(tasks.filter(task => task.type === "grupal").length).padStart(2, "0");
+  $("[data-stat='technologies']").textContent = String(technologies.size).padStart(2, "0");
+}
+
+async function init() {
+  initNavigation();
+  try {
+    const response = await fetch(DATA_URL);
+    if (!response.ok) throw new Error("No se pudo cargar el contenido del portafolio.");
+    const portfolio = await response.json();
+
+    const profile = portfolio.profile || {};
+    if (profile.biography) $("[data-biography]").textContent = profile.biography;
+    if (profile.objectives) $("[data-objectives]").textContent = profile.objectives;
+    renderTags("[data-skills]", profile.skills, "Las habilidades se incorporarán a medida que se documenten nuevas prácticas.");
+    renderTags("[data-technologies]", profile.technologies, "Tecnologías por registrar.");
+    renderStats(portfolio);
+    renderProjects(portfolio.projects || []);
+    renderActivities(portfolio.tasks || [], portfolio.projects || []);
+    renderTimeline(portfolio.tasks || [], portfolio.projects || []);
+    observeReveals();
+  } catch (error) {
+    console.error(error);
+    $("[data-biography]").textContent = "No se pudo cargar el contenido. Abre el proyecto mediante un servidor local o desde GitHub Pages.";
+    $("[data-result-count]").textContent = "CONTENIDO NO DISPONIBLE";
+  }
+}
+
+init();

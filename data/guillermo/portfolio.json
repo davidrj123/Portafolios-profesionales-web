@@ -1,11 +1,317 @@
 {
   "profile": {
-    "biography": "",
+    "biography": "Estudiante de Ingeniería de Sistemas Informáticos que reúne en este espacio sus prácticas, investigaciones y proyectos desarrollados en Programación Web I. Su recorrido muestra una progresión desde la estructura de páginas HTML y los estilos CSS hasta la maquetación con Bootstrap, la manipulación del DOM y el trabajo colaborativo.",
     "photography": "",
-    "skills": [],
-    "technologies": []
+    "objectives": "Consolidar una base sólida en desarrollo frontend, mejorar la calidad visual y estructural de las interfaces y seguir desarrollando soluciones web funcionales, accesibles y bien organizadas.",
+    "skills": [
+      "Estructuración de páginas con HTML",
+      "Maquetación y estilos con CSS",
+      "Diseño de interfaces con Bootstrap",
+      "Manipulación del DOM y eventos JavaScript",
+      "Organización de contenido y formularios web",
+      "Investigación de tecnologías y servicios web",
+      "Trabajo colaborativo con Git y GitHub"
+    ],
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Bootstrap",
+      "Git",
+      "GitHub"
+    ]
   },
-  "tasks": [],
-  "projects": [],
+  "tasks": [
+    {
+      "id": "fundamentos-html",
+      "title": "Prácticas de estructura y fundamentos HTML",
+      "description": "Ejercicios iniciales de construcción de páginas web mediante etiquetas HTML y organización de contenido.",
+      "fullDescription": "Conjunto de prácticas realizadas para reconocer la estructura básica de un documento HTML y organizar contenido dentro de una página. Incluye el archivo de estudio HTML y ejercicios introductorios que forman parte de la base del trabajo frontend.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "HTML y estructura web",
+      "technologies": [
+        "HTML5"
+      ],
+      "learnings": "Estructura de un documento HTML, uso de etiquetas y organización jerárquica del contenido.",
+      "reflection": "Estas prácticas establecen la base para construir páginas más completas y separar correctamente la estructura del diseño."
+    },
+    {
+      "id": "formularios-html",
+      "title": "Práctica de formularios HTML",
+      "description": "Ejercicios de creación y organización de formularios mediante controles de entrada y etiquetas asociadas.",
+      "fullDescription": "Práctica enfocada en la construcción de formularios HTML. Se trabajó con campos y controles para recopilar información desde una página, prestando atención a la estructura y a la relación entre etiquetas y entradas.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "HTML y formularios",
+      "technologies": [
+        "HTML5"
+      ],
+      "learnings": "Estructura de formularios, campos de entrada y asociación entre etiquetas y controles.",
+      "reflection": "Los formularios permiten que una página pase de presentar información a recibir datos de las personas que la utilizan."
+    },
+    {
+      "id": "css-externo",
+      "title": "Práctica de CSS externo",
+      "description": "Aplicación de estilos mediante una hoja CSS separada del documento HTML.",
+      "fullDescription": "Ejercicio práctico para conectar una hoja de estilos externa con una página HTML y controlar la presentación visual de sus elementos. La actividad permite distinguir la estructura del documento de las reglas que definen su apariencia.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "CSS y diseño visual",
+      "technologies": [
+        "HTML5",
+        "CSS3"
+      ],
+      "learnings": "Vinculación de archivos CSS, selectores, propiedades visuales y separación de responsabilidades entre HTML y CSS.",
+      "reflection": "Mantener los estilos en un archivo independiente facilita el mantenimiento y la reutilización del diseño."
+    },
+    {
+      "id": "etiquetas-semanticas",
+      "title": "Práctica de etiquetas semánticas HTML",
+      "description": "Organización de una página mediante elementos semánticos y estructuras de contenido.",
+      "fullDescription": "Práctica de reconocimiento y aplicación de etiquetas semánticas HTML. Se trabajó con estructuras de página y ejemplos con y sin contenedores genéricos para comprender cómo expresar el significado de las distintas partes del contenido.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "HTML y estructura web",
+      "technologies": [
+        "HTML5",
+        "CSS3"
+      ],
+      "learnings": "Uso de elementos semánticos, organización de secciones y diferencias entre elementos semánticos y contenedores genéricos.",
+      "reflection": "Una estructura semántica clara mejora la comprensión del código y aporta una base más accesible para la interfaz."
+    },
+    {
+      "id": "bootstrap-practicas",
+      "title": "Prácticas de maquetación con Bootstrap",
+      "description": "Ejercicios de construcción de interfaces utilizando el sistema de estilos y componentes de Bootstrap.",
+      "fullDescription": "Prácticas de introducción a Bootstrap mediante páginas HTML independientes. Se exploró el uso de sus estilos y componentes para acelerar la construcción de interfaces y organizar contenido visual.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "Diseño y maquetación",
+      "technologies": [
+        "HTML5",
+        "Bootstrap"
+      ],
+      "learnings": "Uso de clases utilitarias, componentes y recursos de maquetación de Bootstrap.",
+      "reflection": "Un framework CSS permite construir interfaces consistentes con mayor rapidez, siempre que se comprenda la estructura que genera."
+    },
+    {
+      "id": "selectores-javascript",
+      "title": "Investigación sobre selectores JavaScript",
+      "description": "Investigación de métodos para seleccionar elementos del DOM y acceder a ellos desde JavaScript.",
+      "fullDescription": "Documento de investigación sobre selectores JavaScript y su relación con el DOM. Incluye métodos como getElementById, getElementsByClassName, getElementsByTagName y getElementsByName, además de ejemplos y una comparación de sus diferencias.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "JavaScript y DOM",
+      "technologies": [
+        "JavaScript",
+        "DOM"
+      ],
+      "learnings": "Selección de elementos por identificador, clase, etiqueta y atributo name; diferencias entre los métodos de selección.",
+      "reflection": "Comprender los selectores es esencial para conectar la lógica JavaScript con los elementos que componen una página."
+    },
+    {
+      "id": "color-tipografia-iconografia",
+      "title": "Investigación: color, tipografía e iconografía en HTML y CSS",
+      "description": "Trabajo de investigación sobre recursos visuales utilizados para construir interfaces web.",
+      "fullDescription": "Documento centrado en el uso del color, la tipografía y la iconografía en páginas desarrolladas con HTML y CSS. La actividad aborda estos elementos como recursos que contribuyen a la identidad visual y a la presentación del contenido.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "Diseño y maquetación",
+      "technologies": [
+        "HTML5",
+        "CSS3"
+      ],
+      "learnings": "Conceptos de color, tipografía e iconografía aplicados a la presentación visual de interfaces.",
+      "reflection": "Las decisiones visuales deben ayudar a comunicar y organizar el contenido, no limitarse a decorar la página."
+    },
+    {
+      "id": "investigacion-fundamentos-web",
+      "title": "Investigación sobre fundamentos de la web",
+      "description": "Recopilación de conceptos sobre sitios web, sistemas web, navegadores y tipos de páginas.",
+      "fullDescription": "Actividad de investigación que reúne ejemplos de sitios web, sistemas web, navegadores menos conocidos y diferentes tipos de páginas. El trabajo permite reconocer la variedad de soluciones y servicios que forman parte del entorno web.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "Fundamentos de la web",
+      "technologies": [
+        "Web"
+      ],
+      "learnings": "Diferencias entre sitios y sistemas web, características de navegadores y clasificación general de páginas.",
+      "reflection": "Conocer el ecosistema web ayuda a identificar qué tipo de solución conviene construir según su propósito."
+    },
+    {
+      "id": "lenguajes-frontend",
+      "title": "Investigación: lenguajes y tecnologías frontend",
+      "description": "Documento de investigación sobre HTML, CSS, JavaScript y otras tecnologías utilizadas en el desarrollo frontend.",
+      "fullDescription": "Investigación que presenta tecnologías del frontend como HTML, CSS y JavaScript, además de herramientas y frameworks como React, Vue, TypeScript, Elm, jQuery, Angular y Swift, según el contenido del documento.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "Desarrollo frontend",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Vue",
+        "TypeScript",
+        "Angular",
+        "jQuery",
+        "Elm",
+        "Swift"
+      ],
+      "learnings": "Reconocimiento de distintas tecnologías del frontend y de sus funciones generales dentro del desarrollo de interfaces.",
+      "reflection": "Comparar tecnologías permite comprender que el desarrollo frontend dispone de distintas herramientas y enfoques para resolver necesidades diferentes."
+    },
+    {
+      "id": "cuestionarios-servicios-red",
+      "title": "Cuestionarios sobre servicios y sistemas de red",
+      "description": "Resolución de cuestionarios sobre DHCP, VPN, Proxy, Web, FTP, HPC, correo, Groupware y servidores de bases de datos.",
+      "fullDescription": "Conjunto de nueve bloques de cuestionarios académicos que abarcan servicios y conceptos de redes y sistemas: DHCP, VPN, Proxy, servicios web, FTP, computación de alto rendimiento (HPC), correo electrónico, Groupware y servidores de bases de datos.",
+      "subject": "Programación Web I",
+      "date": "2026-08-27",
+      "type": "individual",
+      "activityType": "cuestionario",
+      "category": "Redes y servicios",
+      "technologies": [
+        "DHCP",
+        "VPN",
+        "Proxy",
+        "Web",
+        "FTP",
+        "HPC",
+        "Groupware",
+        "Bases de datos"
+      ],
+      "learnings": "Conceptos y funciones generales de distintos servicios de red, colaboración, comunicación y administración de datos.",
+      "reflection": "Los cuestionarios permiten relacionar el desarrollo web con los servicios e infraestructuras que hacen posible la comunicación y disponibilidad de aplicaciones."
+    },
+    {
+      "id": "alternativas-git-github",
+      "title": "Investigación: alternativas a Git y GitHub",
+      "description": "Comparación de sistemas de control de versiones y plataformas para alojar repositorios.",
+      "fullDescription": "Investigación comparativa sobre alternativas a Git como sistema de control de versiones y alternativas a GitHub como plataforma de alojamiento. El documento analiza distintas opciones, sus características y diferencias.",
+      "subject": "Programación Web I",
+      "date": "2026-11-27",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "Control de versiones",
+      "technologies": [
+        "Git",
+        "GitHub"
+      ],
+      "learnings": "Diferencias entre herramientas de control de versiones y servicios que alojan repositorios y facilitan la colaboración.",
+      "reflection": "Conocer alternativas permite elegir herramientas de trabajo colaborativo de acuerdo con las necesidades de cada proyecto."
+    },
+    {
+      "id": "servidor-proxy-presentacion",
+      "title": "Presentación académica: servidor proxy",
+      "description": "Material de presentación sobre el funcionamiento y el uso de un servidor proxy.",
+      "fullDescription": "Actividad documentada como una presentación sobre servidor proxy. Se mantiene como una pieza independiente de la guía práctica de Squid para no mezclar dos entregables diferentes.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "presentación",
+      "category": "Redes y servicios",
+      "technologies": [
+        "Proxy",
+        "Redes"
+      ],
+      "learnings": "Introducción al papel de un servidor proxy dentro de una red y a su uso como intermediario de solicitudes.",
+      "reflection": "La presentación permite explicar el concepto de proxy de forma visual y distinguirlo de su configuración técnica."
+    },
+    {
+      "id": "guia-practica-squid",
+      "title": "Guía práctica: instalación y configuración de Squid",
+      "description": "Procedimiento de configuración de un proxy Squid, reglas de acceso, firewall y revisión de solicitudes.",
+      "fullDescription": "Guía práctica que documenta la instalación y configuración de Squid, la creación de copias de seguridad, la definición de ACL para la red local, el reinicio del servicio, la habilitación del puerto 3128 en el firewall, la configuración del cliente y la revisión de solicitudes.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica técnica",
+      "category": "Redes y servicios",
+      "technologies": [
+        "Squid",
+        "Linux",
+        "ACL",
+        "Firewall"
+      ],
+      "learnings": "Configuración de un servicio proxy, control de acceso mediante ACL y verificación de solicitudes a través del servicio.",
+      "reflection": "La práctica conecta los conceptos de redes con la configuración de un servicio que puede administrarse y comprobarse mediante procedimientos técnicos."
+    },
+    {
+      "id": "buen-dia-manos-hogar",
+      "title": "Buen Día — Manos al Hogar",
+      "description": "Trabajo colaborativo de desarrollo web para presentar el servicio Manos al Hogar.",
+      "fullDescription": "Participación en el proyecto colaborativo Buen Día, específicamente en la sección Manos al Hogar correspondiente al Estudiante 1. El sitio presenta el servicio y organiza su contenido mediante páginas y componentes web. La documentación del portafolio se limitará a esta parte de la participación.",
+      "subject": "Programación Web I",
+      "type": "grupal",
+      "activityType": "proyecto colaborativo",
+      "category": "Trabajo colaborativo",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Git",
+        "GitHub"
+      ],
+      "learnings": "Organización de una sección dentro de un proyecto compartido, estructura de páginas, estilos y comportamiento de interfaz.",
+      "reflection": "El trabajo colaborativo requiere dividir responsabilidades y mantener coherencia entre las partes desarrolladas por cada integrante."
+    }
+  ],
+  "projects": [
+    {
+      "id": "blue-lock-ego-album",
+      "title": "Blue Lock — Ego Album",
+      "description": "Página web temática inspirada en Blue Lock, desarrollada como práctica de diseño y maquetación con Bootstrap.",
+      "fullDescription": "Proyecto web temático identificado como “BLUE LOCK — Ego Album”. La página utiliza una presentación visual inspirada en la serie y se incluye como uno de los proyectos prácticos desarrollados durante el semestre. Se documentará con sus capturas y estructura cuando se incorporen las evidencias al repositorio.",
+      "subject": "Programación Web I",
+      "category": "Proyecto web",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "Bootstrap"
+      ],
+      "learnings": "Composición de una página temática, organización visual del contenido y uso de Bootstrap para la maquetación.",
+      "reflection": "El proyecto permite aplicar conceptos de estructura y diseño en una interfaz con una identidad visual definida."
+    },
+    {
+      "id": "sonora-mundo-musical",
+      "title": "Sonora — Mundo Musical",
+      "description": "Página web temática de instrumentos musicales, desarrollada como práctica de maquetación con Bootstrap.",
+      "fullDescription": "Proyecto web titulado “Sonora | Mundo Musical”, centrado en la presentación de instrumentos y contenido relacionado con el mundo musical. Se registra como proyecto práctico independiente de Blue Lock.",
+      "subject": "Programación Web I",
+      "category": "Proyecto web",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "Bootstrap"
+      ],
+      "learnings": "Organización de contenido temático, composición de secciones y aplicación de estilos para presentar productos o instrumentos.",
+      "reflection": "Una identidad visual coherente ayuda a que el contenido de una página tenga una presentación reconocible y ordenada."
+    },
+    {
+      "id": "banconova-dom",
+      "title": "BancoNova — práctica de DOM y eventos",
+      "description": "Aplicación de demostración para practicar eventos, formularios, filtros y actualización dinámica del DOM.",
+      "fullDescription": "Aplicación de demostración llamada BancoNova. Su código muestra interacción con elementos de la página mediante eventos como click, input, change y submit, además de filtros, ventanas modales, actualización del DOM y generación de resúmenes. Es una demo local de práctica y no representa un servicio bancario real.",
+      "subject": "Programación Web I",
+      "category": "JavaScript interactivo",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "DOM"
+      ],
+      "learnings": "Escucha y gestión de eventos, selección y modificación de elementos del DOM, validación de formularios y actualización de contenido en respuesta a la interacción.",
+      "reflection": "La práctica muestra cómo JavaScript permite convertir una página estática en una interfaz que responde a las acciones del usuario."
+    }
+  ],
   "evidence": []
 }
