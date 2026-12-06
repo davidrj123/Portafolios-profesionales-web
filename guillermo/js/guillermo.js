@@ -372,18 +372,6 @@ function observeReveals(scope = document) {
 }
 
 function initNavigation() {
-  const toggle = $(".menu-toggle");
-  const nav = $(".site-nav");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  }));
-
   const themeButton = $(".theme-toggle");
   const savedTheme = localStorage.getItem("guillermo-portfolio-theme");
   if (savedTheme === "light") document.body.classList.add("theme-light");
@@ -401,20 +389,23 @@ function initNavigation() {
     syncThemeButton();
   });
 
-  const progress = $("[data-scroll-progress]");
-  const updateProgress = () => {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const amount = scrollable > 0 ? window.scrollY / scrollable * 100 : 0;
-    progress.style.width = `${Math.min(100, Math.max(0, amount))}%`;
-  };
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  updateProgress();
-
   const dialog = $("[data-detail-dialog]");
   $("[data-dialog-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
+
+  const railLinks = [...document.querySelectorAll(".section-rail a")];
+  const sections = railLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        railLinks.forEach(link => link.classList.toggle("is-current", link.getAttribute("href") === `#${entry.target.id}`));
+      });
+    }, { rootMargin: "-38% 0px -48% 0px" });
+    sections.forEach(section => sectionObserver.observe(section));
+  }
 }
 
 function renderStats(portfolio) {
