@@ -1,0 +1,13 @@
+REVISION DE TAREAS — ACADEMIC SHOWCASE
+
+Este paquete contiene únicamente los cambios propuestos para el apartado de actividades de Guillermo y sus evidencias. No contiene un commit ni modifica GitHub.
+
+Para probarlo en una copia local del repositorio:
+1. Extrae el contenido de este ZIP en la raíz del proyecto y permite reemplazar los archivos indicados.
+2. Abre PowerShell en la carpeta del repositorio.
+3. Ejecuta: python -m http.server 8000
+4. Abre: http://localhost:8000/guillermo/
+
+Las imágenes se generaron a partir de archivos HTML, PDF y DOCX que estaban dentro de Tareas web.zip. Las fechas marcadas como referencia no son fechas confirmadas.
+
+No se ha realizado ningún commit ni push.

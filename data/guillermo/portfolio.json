@@ -1,11 +1,475 @@
 {
   "profile": {
-    "biography": "",
+    "biography": "Soy estudiante de Ingeniería de Sistemas Informáticos y reúno aquí mis prácticas, investigaciones y proyectos de Programación Web I. Durante este recorrido he pasado de construir estructuras HTML y aplicar estilos CSS a crear interfaces con Bootstrap, manipular el DOM y colaborar en proyectos web. Este espacio muestra lo que he aprendido y cómo sigo mejorando.",
     "photography": "",
-    "skills": [],
-    "technologies": []
+    "objectives": "Quiero consolidar mis bases en desarrollo frontend, elevar la calidad visual y estructural de mis interfaces y seguir creando soluciones web funcionales, accesibles y bien organizadas.",
+    "skills": [
+      "He estructurado páginas con HTML",
+      "He creado diseños y maquetaciones con CSS",
+      "He construido interfaces con Bootstrap",
+      "He trabajado con el DOM y eventos de JavaScript",
+      "He organizado contenido y formularios web",
+      "He investigado tecnologías y servicios web",
+      "He colaborado utilizando Git y GitHub"
+    ],
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Bootstrap",
+      "Git",
+      "GitHub"
+    ]
   },
-  "tasks": [],
-  "projects": [],
+  "tasks": [
+    {
+      "id": "fundamentos-html",
+      "title": "Prácticas de estructura y fundamentos HTML",
+      "description": "Mi trabajo consistió en: Ejercicios iniciales de construcción de páginas web mediante etiquetas HTML y organización de contenido.",
+      "fullDescription": "Así desarrollé esta entrega: Conjunto de prácticas realizadas para reconocer la estructura básica de un documento HTML y organizar contenido dentro de una página. Incluye el archivo de estudio HTML y ejercicios introductorios que forman parte de la base del trabajo frontend.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "HTML y estructura web",
+      "technologies": [
+        "HTML5"
+      ],
+      "learnings": "Lo que aprendí: Estructura de un documento HTML, uso de etiquetas y organización jerárquica del contenido.",
+      "reflection": "A partir de esta experiencia, comprendí que estas prácticas establecen la base para construir páginas más completas y separar correctamente la estructura del diseño.",
+      "date": "2026-08-31",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/fundamentos-html.webp",
+          "alt": "Evidencia de Prácticas de estructura y fundamentos HTML",
+          "caption": "Vista de la práctica estudiohtml.html, incluida en el archivo Tareas web.zip.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "formularios-html",
+      "title": "Práctica de formularios HTML",
+      "description": "Mi trabajo consistió en: Ejercicios de creación y organización de formularios mediante controles de entrada y etiquetas asociadas.",
+      "fullDescription": "Así desarrollé esta entrega: Práctica enfocada en la construcción de formularios HTML. Se trabajó con campos y controles para recopilar información desde una página, prestando atención a la estructura y a la relación entre etiquetas y entradas.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "HTML y formularios",
+      "technologies": [
+        "HTML5"
+      ],
+      "learnings": "Lo que aprendí: Estructura de formularios, campos de entrada y asociación entre etiquetas y controles.",
+      "reflection": "A partir de esta experiencia, comprendí que los formularios permiten que una página pase de presentar información a recibir datos de las personas que la utilizan.",
+      "date": "2026-09-11",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/formularios-html.webp",
+          "alt": "Evidencia de Práctica de formularios HTML",
+          "caption": "Vista de la práctica Practica forms.html, incluida en el archivo Tareas web.zip.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "css-externo",
+      "title": "Práctica de CSS externo",
+      "description": "Mi trabajo consistió en: Aplicación de estilos mediante una hoja CSS separada del documento HTML.",
+      "fullDescription": "Así desarrollé esta entrega: Ejercicio práctico para conectar una hoja de estilos externa con una página HTML y controlar la presentación visual de sus elementos. La actividad permite distinguir la estructura del documento de las reglas que definen su apariencia.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "CSS y diseño visual",
+      "technologies": [
+        "HTML5",
+        "CSS3"
+      ],
+      "learnings": "Lo que aprendí: Vinculación de archivos CSS, selectores, propiedades visuales y separación de responsabilidades entre HTML y CSS.",
+      "reflection": "A partir de esta experiencia, comprendí que mantener los estilos en un archivo independiente facilita el mantenimiento y la reutilización del diseño.",
+      "date": "2026-09-14",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/css-externo.webp",
+          "alt": "Evidencia de Práctica de CSS externo",
+          "caption": "Vista de la práctica Cssexterno.html y sus estilos externos.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "etiquetas-semanticas",
+      "title": "Práctica de etiquetas semánticas HTML",
+      "description": "Mi trabajo consistió en: Organización de una página mediante elementos semánticos y estructuras de contenido.",
+      "fullDescription": "Así desarrollé esta entrega: Práctica de reconocimiento y aplicación de etiquetas semánticas HTML. Se trabajó con estructuras de página y ejemplos con y sin contenedores genéricos para comprender cómo expresar el significado de las distintas partes del contenido.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "HTML y estructura web",
+      "technologies": [
+        "HTML5",
+        "CSS3"
+      ],
+      "learnings": "Lo que aprendí: Uso de elementos semánticos, organización de secciones y diferencias entre elementos semánticos y contenedores genéricos.",
+      "reflection": "A partir de esta experiencia, comprendí que una estructura semántica clara mejora la comprensión del código y aporta una base más accesible para la interfaz.",
+      "date": "2026-10-02",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/etiquetas-semanticas.webp",
+          "alt": "Evidencia de Práctica de etiquetas semánticas HTML",
+          "caption": "Vista del ejercicio Ejemplosindivs.html sobre estructura semántica.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "bootstrap-practicas",
+      "title": "Prácticas de maquetación con Bootstrap",
+      "description": "Mi trabajo consistió en: Ejercicios de construcción de interfaces utilizando el sistema de estilos y componentes de Bootstrap.",
+      "fullDescription": "Así desarrollé esta entrega: Prácticas de introducción a Bootstrap mediante páginas HTML independientes. Se exploró el uso de sus estilos y componentes para acelerar la construcción de interfaces y organizar contenido visual.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica",
+      "category": "Diseño y maquetación",
+      "technologies": [
+        "HTML5",
+        "Bootstrap"
+      ],
+      "learnings": "Lo que aprendí: Uso de clases utilitarias, componentes y recursos de maquetación de Bootstrap.",
+      "reflection": "A partir de esta experiencia, comprendí que un framework CSS permite construir interfaces consistentes con mayor rapidez, siempre que se comprenda la estructura que genera.",
+      "date": "2026-10-09",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/bootstrap-practicas.webp",
+          "alt": "Evidencia de Prácticas de maquetación con Bootstrap",
+          "caption": "Vista de la práctica boostrap 1.html incluida en el material original.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "selectores-javascript",
+      "title": "Investigación sobre selectores JavaScript",
+      "description": "Mi trabajo consistió en: Investigación de métodos para seleccionar elementos del DOM y acceder a ellos desde JavaScript.",
+      "fullDescription": "Así desarrollé esta entrega: Documento de investigación sobre selectores JavaScript y su relación con el DOM. Incluye métodos como getElementById, getElementsByClassName, getElementsByTagName y getElementsByName, además de ejemplos y una comparación de sus diferencias.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "JavaScript y DOM",
+      "technologies": [
+        "JavaScript",
+        "DOM"
+      ],
+      "learnings": "Lo que aprendí: Selección de elementos por identificador, clase, etiqueta y atributo name; diferencias entre los métodos de selección.",
+      "reflection": "A partir de esta experiencia, comprendí que comprender los selectores es esencial para conectar la lógica JavaScript con los elementos que componen una página.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/selectores-javascript.webp",
+          "alt": "Evidencia de Investigación sobre selectores JavaScript",
+          "caption": "Página del informe Investigación selectores js.docx con conceptos y ejemplos del DOM.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "color-tipografia-iconografia",
+      "title": "Investigación: color, tipografía e iconografía en HTML y CSS",
+      "description": "Mi trabajo consistió en: Trabajo de investigación sobre recursos visuales utilizados para construir interfaces web.",
+      "fullDescription": "Así desarrollé esta entrega: Documento centrado en el uso del color, la tipografía y la iconografía en páginas desarrolladas con HTML y CSS. La actividad aborda estos elementos como recursos que contribuyen a la identidad visual y a la presentación del contenido.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "Diseño y maquetación",
+      "technologies": [
+        "HTML5",
+        "CSS3"
+      ],
+      "learnings": "Lo que aprendí: Conceptos de color, tipografía e iconografía aplicados a la presentación visual de interfaces.",
+      "reflection": "A partir de esta experiencia, comprendí que las decisiones visuales deben ayudar a comunicar y organizar el contenido, no limitarse a decorar la página.",
+      "date": "2026-09-14",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/color-tipografia-iconografia.webp",
+          "alt": "Evidencia de Investigación: color, tipografía e iconografía en HTML y CSS",
+          "caption": "Página del informe Uso del color, tipografía e iconografía en HTML y CSS.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "investigacion-fundamentos-web",
+      "title": "Investigación sobre fundamentos de la web",
+      "description": "Mi trabajo consistió en: Recopilación de conceptos sobre sitios web, sistemas web, navegadores y tipos de páginas.",
+      "fullDescription": "Así desarrollé esta entrega: Actividad de investigación que reúne ejemplos de sitios web, sistemas web, navegadores menos conocidos y diferentes tipos de páginas. El trabajo permite reconocer la variedad de soluciones y servicios que forman parte del entorno web.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "Fundamentos de la web",
+      "technologies": [
+        "Web"
+      ],
+      "learnings": "Lo que aprendí: Diferencias entre sitios y sistemas web, características de navegadores y clasificación general de páginas.",
+      "reflection": "A partir de esta experiencia, comprendí que conocer el ecosistema web ayuda a identificar qué tipo de solución conviene construir según su propósito.",
+      "date": "2026-08-13",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/investigacion-fundamentos-web.webp",
+          "alt": "Evidencia de Investigación sobre fundamentos de la web",
+          "caption": "Página del documento Tarea Programacion Web (1).docx con ejemplos de sitios web.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "lenguajes-frontend",
+      "title": "Investigación: lenguajes y tecnologías frontend",
+      "description": "Mi trabajo consistió en: Documento de investigación sobre HTML, CSS, JavaScript y otras tecnologías utilizadas en el desarrollo frontend.",
+      "fullDescription": "Así desarrollé esta entrega: Investigación que presenta tecnologías del frontend como HTML, CSS y JavaScript, además de herramientas y frameworks como React, Vue, TypeScript, Elm, jQuery, Angular y Swift, según el contenido del documento.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "Desarrollo frontend",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Vue",
+        "TypeScript",
+        "Angular",
+        "jQuery",
+        "Elm",
+        "Swift"
+      ],
+      "learnings": "Lo que aprendí: Reconocimiento de distintas tecnologías del frontend y de sus funciones generales dentro del desarrollo de interfaces.",
+      "reflection": "A partir de esta experiencia, comprendí que comparar tecnologías permite comprender que el desarrollo frontend dispone de distintas herramientas y enfoques para resolver necesidades diferentes.",
+      "date": "2026-08-18",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/lenguajes-frontend.webp",
+          "alt": "Evidencia de Investigación: lenguajes y tecnologías frontend",
+          "caption": "Primera página del documento LENGUAJES DE PROGRAMACION EN EL FRONTEND.pdf.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "cuestionarios-servicios-red",
+      "title": "Cuestionarios sobre servicios y sistemas de red",
+      "description": "Mi trabajo consistió en: Resolución de cuestionarios sobre DHCP, VPN, Proxy, Web, FTP, HPC, correo, Groupware y servidores de bases de datos.",
+      "fullDescription": "Así desarrollé esta entrega: Conjunto de nueve bloques de cuestionarios académicos que abarcan servicios y conceptos de redes y sistemas: DHCP, VPN, Proxy, servicios web, FTP, computación de alto rendimiento (HPC), correo electrónico, Groupware y servidores de bases de datos.",
+      "subject": "Programación Web I",
+      "date": "2026-08-27",
+      "type": "individual",
+      "activityType": "cuestionario",
+      "category": "Redes y servicios",
+      "technologies": [
+        "DHCP",
+        "VPN",
+        "Proxy",
+        "Web",
+        "FTP",
+        "HPC",
+        "Groupware",
+        "Bases de datos"
+      ],
+      "learnings": "Lo que aprendí: Conceptos y funciones generales de distintos servicios de red, colaboración, comunicación y administración de datos.",
+      "reflection": "A partir de esta experiencia, comprendí que los cuestionarios permiten relacionar el desarrollo web con los servicios e infraestructuras que hacen posible la comunicación y disponibilidad de aplicaciones.",
+      "dateStatus": "confirmada",
+      "dateSource": "CUESTIONARIOS.pdf",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/cuestionarios-servicios-red.webp",
+          "alt": "Evidencia de Cuestionarios sobre servicios y sistemas de red",
+          "caption": "Página 2 de CUESTIONARIOS.pdf, con el bloque de preguntas sobre DHCP.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "alternativas-git-github",
+      "title": "Investigación: alternativas a Git y GitHub",
+      "description": "Mi trabajo consistió en: Comparación de sistemas de control de versiones y plataformas para alojar repositorios.",
+      "fullDescription": "Así desarrollé esta entrega: Investigación comparativa sobre alternativas a Git como sistema de control de versiones y alternativas a GitHub como plataforma de alojamiento. El documento analiza distintas opciones, sus características y diferencias.",
+      "subject": "Programación Web I",
+      "date": "2026-11-27",
+      "type": "individual",
+      "activityType": "investigación",
+      "category": "Control de versiones",
+      "technologies": [
+        "Git",
+        "GitHub"
+      ],
+      "learnings": "Lo que aprendí: Diferencias entre herramientas de control de versiones y servicios que alojan repositorios y facilitan la colaboración.",
+      "reflection": "A partir de esta experiencia, comprendí que conocer alternativas permite elegir herramientas de trabajo colaborativo de acuerdo con las necesidades de cada proyecto.",
+      "dateStatus": "confirmada",
+      "dateSource": "Alternativas github.docx",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/alternativas-git-github.webp",
+          "alt": "Evidencia de Investigación: alternativas a Git y GitHub",
+          "caption": "Portada del informe Alternativas github.docx, con autor y fecha de entrega.",
+          "source": "Tareas web.zip"
+        },
+        {
+          "src": "../assets/guillermo/evidence/tasks/alternativas-git-github-pagina2.webp",
+          "alt": "Página 2 del informe sobre alternativas a Git y GitHub",
+          "caption": "Página 2 del informe: introducción y comparación de sistemas de control de versiones.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "servidor-proxy-presentacion",
+      "title": "Presentación académica: servidor proxy",
+      "description": "Mi trabajo consistió en: Material de presentación sobre el funcionamiento y el uso de un servidor proxy.",
+      "fullDescription": "Así desarrollé esta entrega: Actividad documentada como una presentación sobre servidor proxy. Se mantiene como una pieza independiente de la guía práctica de Squid para no mezclar dos entregables diferentes.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "presentación",
+      "category": "Redes y servicios",
+      "technologies": [
+        "Proxy",
+        "Redes"
+      ],
+      "learnings": "Lo que aprendí: Introducción al papel de un servidor proxy dentro de una red y a su uso como intermediario de solicitudes.",
+      "reflection": "A partir de esta experiencia, comprendí que la presentación permite explicar el concepto de proxy de forma visual y distinguirlo de su configuración técnica.",
+      "date": "2026-08-20",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/servidor-proxy-presentacion.webp",
+          "alt": "Evidencia de Presentación académica: servidor proxy",
+          "caption": "Primera diapositiva del archivo SERVIDOR PROXY (1).pdf.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "guia-practica-squid",
+      "title": "Guía práctica: instalación y configuración de Squid",
+      "description": "Mi trabajo consistió en: Procedimiento de configuración de un proxy Squid, reglas de acceso, firewall y revisión de solicitudes.",
+      "fullDescription": "Así desarrollé esta entrega: Guía práctica que documenta la instalación y configuración de Squid, la creación de copias de seguridad, la definición de ACL para la red local, el reinicio del servicio, la habilitación del puerto 3128 en el firewall, la configuración del cliente y la revisión de solicitudes.",
+      "subject": "Programación Web I",
+      "type": "individual",
+      "activityType": "práctica técnica",
+      "category": "Redes y servicios",
+      "technologies": [
+        "Squid",
+        "Linux",
+        "ACL",
+        "Firewall"
+      ],
+      "learnings": "Lo que aprendí: Configuración de un servicio proxy, control de acceso mediante ACL y verificación de solicitudes a través del servicio.",
+      "reflection": "A partir de esta experiencia, comprendí que la práctica conecta los conceptos de redes con la configuración de un servicio que puede administrarse y comprobarse mediante procedimientos técnicos.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/guia-practica-squid.webp",
+          "alt": "Evidencia de Guía práctica: instalación y configuración de Squid",
+          "caption": "Primera página de la guía práctica Servidor proxy 1.pdf.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    },
+    {
+      "id": "buen-dia-manos-hogar",
+      "title": "Buen Día — Manos al Hogar",
+      "description": "Mi trabajo consistió en: Trabajo colaborativo de desarrollo web para presentar el servicio Manos al Hogar.",
+      "fullDescription": "Así desarrollé esta entrega: Participación en el proyecto colaborativo Buen Día, específicamente en la sección Manos al Hogar correspondiente al Estudiante 1. El sitio presenta el servicio y organiza su contenido mediante páginas y componentes web. La documentación del portafolio se limitará a esta parte de la participación.",
+      "subject": "Programación Web I",
+      "type": "grupal",
+      "activityType": "proyecto colaborativo",
+      "category": "Trabajo colaborativo",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Git",
+        "GitHub"
+      ],
+      "learnings": "Lo que aprendí: Organización de una sección dentro de un proyecto compartido, estructura de páginas, estilos y comportamiento de interfaz.",
+      "reflection": "A partir de esta experiencia, comprendí que el trabajo colaborativo requiere dividir responsabilidades y mantener coherencia entre las partes desarrolladas por cada integrante.",
+      "date": "2026-11-23",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega.",
+      "evidence": [
+        {
+          "src": "../assets/guillermo/evidence/tasks/buen-dia-manos-hogar.webp",
+          "alt": "Evidencia de Buen Día — Manos al Hogar",
+          "caption": "Vista de servicio1.html, sección Manos al Hogar del proyecto colaborativo Buen Día.",
+          "source": "Tareas web.zip"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "blue-lock-ego-album",
+      "title": "Blue Lock — Ego Album",
+      "description": "Mi trabajo consistió en: Página web temática inspirada en Blue Lock, desarrollada como práctica de diseño y maquetación con Bootstrap.",
+      "fullDescription": "Así desarrollé esta entrega: Proyecto web temático identificado como “BLUE LOCK — Ego Album”. La página utiliza una presentación visual inspirada en la serie y se incluye como uno de los proyectos prácticos desarrollados durante el semestre. Se documentará con sus capturas y estructura cuando se incorporen las evidencias al repositorio.",
+      "subject": "Programación Web I",
+      "category": "Proyecto web",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "Bootstrap"
+      ],
+      "learnings": "Lo que aprendí: Composición de una página temática, organización visual del contenido y uso de Bootstrap para la maquetación.",
+      "reflection": "A partir de esta experiencia, comprendí que el proyecto permite aplicar conceptos de estructura y diseño en una interfaz con una identidad visual definida.",
+      "image": "assets/guillermo/evidence/projects/blue-lock.webp",
+      "imageAlt": "Imagen principal original del proyecto Blue Lock — Ego Album."
+    },
+    {
+      "id": "sonora-mundo-musical",
+      "title": "Sonora — Mundo Musical",
+      "description": "Mi trabajo consistió en: Página web temática de instrumentos musicales, desarrollada como práctica de maquetación con Bootstrap.",
+      "fullDescription": "Así desarrollé esta entrega: Proyecto web titulado “Sonora | Mundo Musical”, centrado en la presentación de instrumentos y contenido relacionado con el mundo musical. Se registra como proyecto práctico independiente de Blue Lock.",
+      "subject": "Programación Web I",
+      "category": "Proyecto web",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "Bootstrap"
+      ],
+      "learnings": "Lo que aprendí: Organización de contenido temático, composición de secciones y aplicación de estilos para presentar productos o instrumentos.",
+      "reflection": "A partir de esta experiencia, comprendí que una identidad visual coherente ayuda a que el contenido de una página tenga una presentación reconocible y ordenada.",
+      "image": "assets/guillermo/evidence/projects/sonora.webp",
+      "imageAlt": "Composición de fotografías de instrumentos incluidas en Sonora — Mundo Musical."
+    },
+    {
+      "id": "banconova-dom",
+      "title": "BancoNova — práctica de DOM y eventos",
+      "description": "Mi trabajo consistió en: Aplicación de demostración para practicar eventos, formularios, filtros y actualización dinámica del DOM.",
+      "fullDescription": "Así desarrollé esta entrega: Aplicación de demostración llamada BancoNova. Su código muestra interacción con elementos de la página mediante eventos como click, input, change y submit, además de filtros, ventanas modales, actualización del DOM y generación de resúmenes. Es una demo local de práctica y no representa un servicio bancario real.",
+      "subject": "Programación Web I",
+      "category": "JavaScript interactivo",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "DOM"
+      ],
+      "learnings": "Lo que aprendí: Escucha y gestión de eventos, selección y modificación de elementos del DOM, validación de formularios y actualización de contenido en respuesta a la interacción.",
+      "reflection": "A partir de esta experiencia, comprendí que la práctica muestra cómo JavaScript permite convertir una página estática en una interfaz que responde a las acciones del usuario.",
+      "image": "assets/guillermo/evidence/projects/banconova.webp",
+      "imageAlt": "Ilustración original incluida en los recursos de la aplicación BancoNova."
+    }
+  ],
   "evidence": []
 }

@@ -83,6 +83,10 @@ function updateProfile(student) {
 }
 
 function openStudent(id) {
+  if (id === "guillermo") {
+    window.location.assign("./guillermo/index.html");
+    return;
+  }
   const student = students[id];
   if (!student) return;
   runScreenTransition(() => {
