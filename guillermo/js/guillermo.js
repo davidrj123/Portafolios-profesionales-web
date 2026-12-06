@@ -63,6 +63,8 @@ function openDetails(work, kind) {
   else if (work.type === "grupal") metadata.push("Trabajo colaborativo");
   else if (work.type === "individual") metadata.push("Trabajo individual");
   if (work.activityType) metadata.push(work.activityType);
+  if (work.dateStatus === "referencia") metadata.push("Fecha de referencia (pendiente de verificar)");
+  else if (work.dateStatus === "confirmada") metadata.push("Fecha confirmada");
 
   if (metadata.length) {
     const meta = makeSection("Ficha", metadata.join(" · "));
@@ -72,7 +74,10 @@ function openDetails(work, kind) {
   const technologies = makeSection("Tecnologías y conceptos", work.technologies, true);
   const learnings = makeSection("Aprendizajes", work.learnings);
   const reflection = makeSection("Reflexión", work.reflection);
-  [technologies, learnings, reflection].filter(Boolean).forEach(section => content.append(section));
+  const dateContext = work.dateStatus === "referencia"
+    ? makeSection("Nota sobre la fecha", work.dateNote)
+    : work.dateSource ? makeSection("Fuente de fecha", work.dateSource) : null;
+  [technologies, learnings, reflection, dateContext].filter(Boolean).forEach(section => content.append(section));
 
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
@@ -196,10 +201,14 @@ function renderActivities(tasks, projects) {
 
       const meta = document.createElement("div");
       meta.className = "activity-meta";
+      const formattedDate = work.date ? new Date(`${work.date}T12:00:00`).toLocaleDateString("es-BO", {
+        day: "2-digit", month: "short", year: "numeric"
+      }) : null;
       const metaValues = [
         work.kind === "project" ? "Proyecto" : work.type === "grupal" ? "Colaborativa" : "Individual",
         work.activityType,
-        work.date
+        formattedDate,
+        work.dateStatus === "referencia" ? "Fecha de referencia" : null
       ].filter(Boolean);
       metaValues.forEach(value => {
         const item = document.createElement("span");
@@ -252,9 +261,12 @@ function renderTimeline(tasks, projects) {
     const date = document.createElement("time");
     date.className = "timeline-date";
     date.dateTime = work.date;
-    date.textContent = new Date(`${work.date}T12:00:00`).toLocaleDateString("es-BO", {
+    const formattedDate = new Date(`${work.date}T12:00:00`).toLocaleDateString("es-BO", {
       day: "2-digit", month: "long", year: "numeric"
     });
+    date.textContent = work.dateStatus === "referencia"
+      ? `${formattedDate} · fecha de referencia`
+      : formattedDate;
 
     const body = document.createElement("div");
     const title = document.createElement("h3");

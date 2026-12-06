@@ -35,7 +35,10 @@
         "HTML5"
       ],
       "learnings": "Estructura de un documento HTML, uso de etiquetas y organización jerárquica del contenido.",
-      "reflection": "Estas prácticas establecen la base para construir páginas más completas y separar correctamente la estructura del diseño."
+      "reflection": "Estas prácticas establecen la base para construir páginas más completas y separar correctamente la estructura del diseño.",
+      "date": "2026-08-31",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "formularios-html",
@@ -50,7 +53,10 @@
         "HTML5"
       ],
       "learnings": "Estructura de formularios, campos de entrada y asociación entre etiquetas y controles.",
-      "reflection": "Los formularios permiten que una página pase de presentar información a recibir datos de las personas que la utilizan."
+      "reflection": "Los formularios permiten que una página pase de presentar información a recibir datos de las personas que la utilizan.",
+      "date": "2026-09-11",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "css-externo",
@@ -66,7 +72,10 @@
         "CSS3"
       ],
       "learnings": "Vinculación de archivos CSS, selectores, propiedades visuales y separación de responsabilidades entre HTML y CSS.",
-      "reflection": "Mantener los estilos en un archivo independiente facilita el mantenimiento y la reutilización del diseño."
+      "reflection": "Mantener los estilos en un archivo independiente facilita el mantenimiento y la reutilización del diseño.",
+      "date": "2026-09-14",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "etiquetas-semanticas",
@@ -82,7 +91,10 @@
         "CSS3"
       ],
       "learnings": "Uso de elementos semánticos, organización de secciones y diferencias entre elementos semánticos y contenedores genéricos.",
-      "reflection": "Una estructura semántica clara mejora la comprensión del código y aporta una base más accesible para la interfaz."
+      "reflection": "Una estructura semántica clara mejora la comprensión del código y aporta una base más accesible para la interfaz.",
+      "date": "2026-10-02",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "bootstrap-practicas",
@@ -98,7 +110,10 @@
         "Bootstrap"
       ],
       "learnings": "Uso de clases utilitarias, componentes y recursos de maquetación de Bootstrap.",
-      "reflection": "Un framework CSS permite construir interfaces consistentes con mayor rapidez, siempre que se comprenda la estructura que genera."
+      "reflection": "Un framework CSS permite construir interfaces consistentes con mayor rapidez, siempre que se comprenda la estructura que genera.",
+      "date": "2026-10-09",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "selectores-javascript",
@@ -130,7 +145,10 @@
         "CSS3"
       ],
       "learnings": "Conceptos de color, tipografía e iconografía aplicados a la presentación visual de interfaces.",
-      "reflection": "Las decisiones visuales deben ayudar a comunicar y organizar el contenido, no limitarse a decorar la página."
+      "reflection": "Las decisiones visuales deben ayudar a comunicar y organizar el contenido, no limitarse a decorar la página.",
+      "date": "2026-09-14",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "investigacion-fundamentos-web",
@@ -145,7 +163,10 @@
         "Web"
       ],
       "learnings": "Diferencias entre sitios y sistemas web, características de navegadores y clasificación general de páginas.",
-      "reflection": "Conocer el ecosistema web ayuda a identificar qué tipo de solución conviene construir según su propósito."
+      "reflection": "Conocer el ecosistema web ayuda a identificar qué tipo de solución conviene construir según su propósito.",
+      "date": "2026-08-13",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "lenguajes-frontend",
@@ -169,7 +190,10 @@
         "Swift"
       ],
       "learnings": "Reconocimiento de distintas tecnologías del frontend y de sus funciones generales dentro del desarrollo de interfaces.",
-      "reflection": "Comparar tecnologías permite comprender que el desarrollo frontend dispone de distintas herramientas y enfoques para resolver necesidades diferentes."
+      "reflection": "Comparar tecnologías permite comprender que el desarrollo frontend dispone de distintas herramientas y enfoques para resolver necesidades diferentes.",
+      "date": "2026-08-18",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "cuestionarios-servicios-red",
@@ -192,7 +216,9 @@
         "Bases de datos"
       ],
       "learnings": "Conceptos y funciones generales de distintos servicios de red, colaboración, comunicación y administración de datos.",
-      "reflection": "Los cuestionarios permiten relacionar el desarrollo web con los servicios e infraestructuras que hacen posible la comunicación y disponibilidad de aplicaciones."
+      "reflection": "Los cuestionarios permiten relacionar el desarrollo web con los servicios e infraestructuras que hacen posible la comunicación y disponibilidad de aplicaciones.",
+      "dateStatus": "confirmada",
+      "dateSource": "CUESTIONARIOS.pdf"
     },
     {
       "id": "alternativas-git-github",
@@ -209,7 +235,9 @@
         "GitHub"
       ],
       "learnings": "Diferencias entre herramientas de control de versiones y servicios que alojan repositorios y facilitan la colaboración.",
-      "reflection": "Conocer alternativas permite elegir herramientas de trabajo colaborativo de acuerdo con las necesidades de cada proyecto."
+      "reflection": "Conocer alternativas permite elegir herramientas de trabajo colaborativo de acuerdo con las necesidades de cada proyecto.",
+      "dateStatus": "confirmada",
+      "dateSource": "Alternativas github.docx"
     },
     {
       "id": "servidor-proxy-presentacion",
@@ -225,7 +253,10 @@
         "Redes"
       ],
       "learnings": "Introducción al papel de un servidor proxy dentro de una red y a su uso como intermediario de solicitudes.",
-      "reflection": "La presentación permite explicar el concepto de proxy de forma visual y distinguirlo de su configuración técnica."
+      "reflection": "La presentación permite explicar el concepto de proxy de forma visual y distinguirlo de su configuración técnica.",
+      "date": "2026-08-20",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     },
     {
       "id": "guia-practica-squid",
@@ -262,7 +293,10 @@
         "GitHub"
       ],
       "learnings": "Organización de una sección dentro de un proyecto compartido, estructura de páginas, estilos y comportamiento de interfaz.",
-      "reflection": "El trabajo colaborativo requiere dividir responsabilidades y mantener coherencia entre las partes desarrolladas por cada integrante."
+      "reflection": "El trabajo colaborativo requiere dividir responsabilidades y mantener coherencia entre las partes desarrolladas por cada integrante.",
+      "date": "2026-11-23",
+      "dateStatus": "referencia",
+      "dateNote": "Fecha de referencia cronológica basada en una actividad equivalente del portafolio de Eduardo; no confirma la fecha exacta de esta entrega."
     }
   ],
   "projects": [
